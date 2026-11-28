@@ -35,9 +35,10 @@ undefined#/properties/items/items
 | Property              | Type     | Required | Nullable       | Defined by                                                                                                                  |
 | :-------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------- |
 | [name](#name)         | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-名称.md "undefined#/properties/items/items/properties/name")           |
-| [type](#type)         | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-注册项类型.md "undefined#/properties/items/items/properties/type")        |
+| [type](#type)         | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-类型.md "undefined#/properties/items/items/properties/type")           |
 | [registry](#registry) | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-registry.md "undefined#/properties/items/items/properties/registry") |
 | [repo](#repo)         | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-仓库.md "undefined#/properties/items/items/properties/repo")           |
+| [branch](#branch)     | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-分支.md "undefined#/properties/items/items/properties/branch")         |
 | [prefix](#prefix)     | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-前缀.md "undefined#/properties/items/items/properties/prefix")         |
 | [files](#files)       | `array`  | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件.md "undefined#/properties/items/items/properties/files")          |
 
@@ -71,21 +72,21 @@ undefined#/properties/items/items
 
 ## type
 
-registry item 的分类。决定如何归类该 item，以及解析文件时使用哪条默认安装路径。
+该已安装 item 的类型。
 
 `type`
 
 * is optional
 
-* Type: `string` ([注册项类型](lockfile-properties-items-已安装-item-properties-注册项类型.md))
+* Type: `string` ([类型](lockfile-properties-items-已安装-item-properties-类型.md))
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-注册项类型.md "undefined#/properties/items/items/properties/type")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-类型.md "undefined#/properties/items/items/properties/type")
 
 ### type Type
 
-`string` ([注册项类型](lockfile-properties-items-已安装-item-properties-注册项类型.md))
+`string` ([类型](lockfile-properties-items-已安装-item-properties-类型.md))
 
 ### type Constraints
 
@@ -113,30 +114,6 @@ The default value is:
 
 ```json
 "component"
-```
-
-```json
-"composable"
-```
-
-```json
-"block"
-```
-
-```json
-"layout"
-```
-
-```json
-"page"
-```
-
-```json
-"util"
-```
-
-```json
-"theme"
 ```
 
 ## registry
@@ -172,18 +149,6 @@ The default value is:
 ### registry Examples
 
 ```json
-"weme-ui/core"
-```
-
-```json
-"weme-ui/slim"
-```
-
-```json
-"weme-ui/slim"
-```
-
-```json
 "weme-ui/slim"
 ```
 
@@ -215,8 +180,32 @@ The default value is:
 "https://github.com/weme-ui/slim"
 ```
 
+## branch
+
+要拉取的仓库分支。
+
+`branch`
+
+* is optional
+
+* Type: `string` ([分支](lockfile-properties-items-已安装-item-properties-分支.md))
+
+* cannot be null
+
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-分支.md "undefined#/properties/items/items/properties/branch")
+
+### branch Type
+
+`string` ([分支](lockfile-properties-items-已安装-item-properties-分支.md))
+
+### branch Constraints
+
+**minimum length**: the minimum number of characters for this string is: `1`
+
+### branch Examples
+
 ```json
-"https://github.com/weme-ui/slim"
+"v2"
 ```
 
 ## prefix
@@ -242,10 +231,6 @@ The default value is:
 **minimum length**: the minimum number of characters for this string is: `1`
 
 ### prefix Examples
-
-```json
-"ui"
-```
 
 ```json
 "ui"

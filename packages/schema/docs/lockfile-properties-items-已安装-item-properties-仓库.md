@@ -23,7 +23,3 @@ undefined#/properties/items/items/properties/repo
 ```json
 "https://github.com/weme-ui/slim"
 ```
-
-```json
-"https://github.com/weme-ui/slim"
-```

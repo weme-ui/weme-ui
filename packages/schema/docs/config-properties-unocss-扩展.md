@@ -18,7 +18,7 @@ undefined#/properties/unocss
 
 | Property            | Type     | Required | Nullable       | Defined by                                                                                                 |
 | :------------------ | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------- |
-| [colors](#colors)   | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色.md "undefined#/properties/unocss/properties/colors")   |
+| [colors](#colors)   | `object` | Required | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色.md "undefined#/properties/unocss/properties/colors")   |
 | [cssVars](#cssvars) | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-css-变量.md "undefined#/properties/unocss/properties/cssVars") |
 
 ## colors
@@ -27,7 +27,7 @@ undefined#/properties/unocss
 
 `colors`
 
-* is optional
+* is required
 
 * Type: `object` ([自定义颜色](config-properties-unocss-扩展-properties-自定义颜色.md))
 
@@ -68,14 +68,6 @@ undefined#/properties/unocss
 `object` ([CSS 变量](config-properties-unocss-扩展-properties-css-变量.md))
 
 ### cssVars Examples
-
-```json
-{
-  "card": {
-    "bg-color": "oklch(0.55 0.2 250)"
-  }
-}
-```
 
 ```json
 {

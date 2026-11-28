@@ -1,10 +1,10 @@
-# 注册项类型 Schema
+# 类型 Schema
 
 ```txt
 undefined#/properties/items/items/properties/type
 ```
 
-registry item 的分类。决定如何归类该 item，以及解析文件时使用哪条默认安装路径。
+该已安装 item 的类型。
 
 | Abstract            | Extensible | Status         | Identifiable            | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                                 |
 | :------------------ | :--------- | :------------- | :---------------------- | :---------------- | :-------------------- | :------------------ | :----------------------------------------------------------------------------------------- |
@@ -12,7 +12,7 @@ registry item 的分类。决定如何归类该 item，以及解析文件时使�
 
 ## type Type
 
-`string` ([注册项类型](lockfile-properties-items-已安装-item-properties-注册项类型.md))
+`string` ([类型](lockfile-properties-items-已安装-item-properties-类型.md))
 
 ## type Constraints
 
@@ -40,28 +40,4 @@ The default value is:
 
 ```json
 "component"
-```
-
-```json
-"composable"
-```
-
-```json
-"block"
-```
-
-```json
-"layout"
-```
-
-```json
-"page"
-```
-
-```json
-"util"
-```
-
-```json
-"theme"
 ```

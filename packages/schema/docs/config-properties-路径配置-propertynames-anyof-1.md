@@ -1,25 +1,29 @@
-# 色盘 Schema
+# Untitled string in 项目配置 Schema
 
 ```txt
-undefined#/properties/theme/properties/colorPalettes
+undefined#/properties/paths/propertyNames/anyOf/1
 ```
 
-项目启用的色盘列表，用于图标、图示等视觉元素的颜色选择。
+
 
 | Abstract            | Extensible | Status         | Identifiable            | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                             |
 | :------------------ | :--------- | :------------- | :---------------------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------- |
 | Can be instantiated | No         | Unknown status | Unknown identifiability | Forbidden         | Allowed               | none                | [config.schema.json\*](../../website/public/config.schema.json "open original schema") |
 
-## colorPalettes Type
+## 1 Type
 
-`string[]`
+`string`
 
-## colorPalettes Examples
+## 1 Constraints
 
-```json
-"neutral"
-```
+**enum**: the value of this property must be equal to one of the following values:
 
-```json
-"rose"
-```
+| Value          | Explanation |
+| :------------- | :---------- |
+| `"component"`  |             |
+| `"composable"` |             |
+| `"block"`      |             |
+| `"layout"`     |             |
+| `"page"`       |             |
+| `"util"`       |             |
+| `"theme"`      |             |

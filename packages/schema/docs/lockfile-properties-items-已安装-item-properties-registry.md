@@ -29,17 +29,5 @@ undefined#/properties/items/items/properties/registry
 ## registry Examples
 
 ```json
-"weme-ui/core"
-```
-
-```json
-"weme-ui/slim"
-```
-
-```json
-"weme-ui/slim"
-```
-
-```json
 "weme-ui/slim"
 ```

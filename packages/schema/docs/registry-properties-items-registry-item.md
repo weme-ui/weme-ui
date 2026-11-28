@@ -215,34 +215,6 @@ The default value is:
 "theme"
 ```
 
-```json
-"component"
-```
-
-```json
-"composable"
-```
-
-```json
-"block"
-```
-
-```json
-"layout"
-```
-
-```json
-"page"
-```
-
-```json
-"util"
-```
-
-```json
-"theme"
-```
-
 ## when
 
 控制被动（自动）安装时该 item 何时被安装。"on-init" 表示 registry 初始化后立即安装；"on-depended" 表示仅在其他 item 依赖它时才安装。显式安装不受影响。
@@ -279,14 +251,6 @@ The default value is:
 ```
 
 ### when Examples
-
-```json
-"on-init"
-```
-
-```json
-"on-depended"
-```
 
 ```json
 "on-init"
@@ -341,14 +305,6 @@ The default value is:
 `object` ([CSS 变量](registry-properties-items-registry-item-properties-css-变量.md))
 
 ### cssVars Examples
-
-```json
-{
-  "card": {
-    "bg-color": "oklch(0.55 0.2 250)"
-  }
-}
-```
 
 ```json
 {

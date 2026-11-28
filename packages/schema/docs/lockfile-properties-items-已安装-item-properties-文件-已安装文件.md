@@ -86,22 +86,6 @@ The default value is:
 "test"
 ```
 
-```json
-"file"
-```
-
-```json
-"doc"
-```
-
-```json
-"example"
-```
-
-```json
-"test"
-```
-
 ## source
 
 文件在 registry 包内的原始路径，相对于 registry 根目录。
@@ -125,14 +109,6 @@ The default value is:
 **minimum length**: the minimum number of characters for this string is: `1`
 
 ### source Examples
-
-```json
-"components/button/button.vue"
-```
-
-```json
-"composables/use-toggle.ts"
-```
 
 ```json
 "components/button/button.vue"

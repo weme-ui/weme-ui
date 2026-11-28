@@ -12,10 +12,10 @@ undefined#/properties/paths/propertyNames
 
 ## propertyNames Type
 
-merged type ([Details](config-properties-路径-propertynames.md))
+merged type ([Details](config-properties-路径配置-propertynames.md))
 
 any of
 
-* [Untitled undefined type in 项目配置](config-properties-路径-propertynames-anyof-0.md "check type definition")
+* [Untitled undefined type in 项目配置](config-properties-路径配置-propertynames-anyof-0.md "check type definition")
 
-* [注册项类型](config-properties-路径-propertynames-anyof-注册项类型.md "check type definition")
+* [Untitled string in 项目配置](config-properties-路径配置-propertynames-anyof-1.md "check type definition")

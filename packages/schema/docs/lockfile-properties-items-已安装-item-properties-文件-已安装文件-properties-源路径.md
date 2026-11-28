@@ -27,11 +27,3 @@ undefined#/properties/items/items/properties/files/items/properties/source
 ```json
 "composables/use-toggle.ts"
 ```
-
-```json
-"components/button/button.vue"
-```
-
-```json
-"composables/use-toggle.ts"
-```

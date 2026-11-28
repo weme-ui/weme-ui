@@ -54,7 +54,7 @@ Weme UI registry 的配置。声明标识、访问权限、默认安装路径，
 | [devDependencies](#devdependencies) | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-开发依赖.md "undefined#/properties/devDependencies") |
 | [items](#items)                     | `array`  | Required | cannot be null | [Registry 配置](registry-properties-items.md "undefined#/properties/items")          |
 | [exclude](#exclude)                 | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-排除.md "undefined#/properties/exclude")           |
-| [defaultPaths](#defaultpaths)       | `object` | Optional | cannot be null | [Registry 配置](registry-properties-路径.md "undefined#/properties/defaultPaths")      |
+| [defaultPaths](#defaultpaths)       | `object` | Optional | cannot be null | [Registry 配置](registry-properties-默认路径映射.md "undefined#/properties/defaultPaths")  |
 
 ## $schema
 
@@ -465,15 +465,15 @@ The default value is:
 
 * is optional
 
-* Type: `object` ([路径](registry-properties-路径.md))
+* Type: `object` ([默认路径映射](registry-properties-默认路径映射.md))
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-路径.md "undefined#/properties/defaultPaths")
+* defined in: [Registry 配置](registry-properties-默认路径映射.md "undefined#/properties/defaultPaths")
 
 ### defaultPaths Type
 
-`object` ([路径](registry-properties-路径.md))
+`object` ([默认路径映射](registry-properties-默认路径映射.md))
 
 ### defaultPaths Examples
 

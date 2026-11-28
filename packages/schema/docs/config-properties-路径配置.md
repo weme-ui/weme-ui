@@ -1,10 +1,10 @@
-# 路径 Schema
+# 路径配置 Schema
 
 ```txt
 undefined#/properties/paths
 ```
 
-将 registry item 类型映射到安装目标路径。用 "~~" 作为根路径别名。路径可使用别名，例如 "~~/components"。
+项目路径配置。将 registry item 类型映射到安装目标路径。用 "~~" 作为根路径别名。路径可使用别名，例如 "~~/components"。
 
 | Abstract            | Extensible | Status         | Identifiable            | Custom Properties | Additional Properties | Access Restrictions | Defined In                                                                             |
 | :------------------ | :--------- | :------------- | :---------------------- | :---------------- | :-------------------- | :------------------ | :------------------------------------------------------------------------------------- |
@@ -12,7 +12,7 @@ undefined#/properties/paths
 
 ## paths Type
 
-`object` ([路径](config-properties-路径.md))
+`object` ([路径配置](config-properties-路径配置.md))
 
 ## paths Examples
 
@@ -25,9 +25,9 @@ undefined#/properties/paths
 
 # paths Properties
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                              |
-| :-------------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------ |
-| Additional Properties | `string` | Optional | cannot be null | [项目配置](config-properties-路径-additionalproperties.md "undefined#/properties/paths/additionalProperties") |
+| Property              | Type     | Required | Nullable       | Defined by                                                                                                |
+| :-------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------- |
+| Additional Properties | `string` | Optional | cannot be null | [项目配置](config-properties-路径配置-additionalproperties.md "undefined#/properties/paths/additionalProperties") |
 
 ## Additional Properties
 
@@ -41,7 +41,7 @@ Additional properties are allowed, as long as they follow this schema:
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-路径-additionalproperties.md "undefined#/properties/paths/additionalProperties")
+* defined in: [项目配置](config-properties-路径配置-additionalproperties.md "undefined#/properties/paths/additionalProperties")
 
 ### additionalProperties Type
 

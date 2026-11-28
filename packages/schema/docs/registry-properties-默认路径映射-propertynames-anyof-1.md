@@ -1,7 +1,7 @@
-# Untitled undefined type in Registry 配置 Schema
+# Untitled string in Registry 配置 Schema
 
 ```txt
-undefined#/properties/defaultPaths/propertyNames
+undefined#/properties/defaultPaths/propertyNames/anyOf/1
 ```
 
 
@@ -10,12 +10,20 @@ undefined#/properties/defaultPaths/propertyNames
 | :------------------ | :--------- | :------------- | :---------------------- | :---------------- | :-------------------- | :------------------ | :----------------------------------------------------------------------------------------- |
 | Can be instantiated | No         | Unknown status | Unknown identifiability | Forbidden         | Allowed               | none                | [registry.schema.json\*](../../website/public/registry.schema.json "open original schema") |
 
-## propertyNames Type
+## 1 Type
 
-merged type ([Details](registry-properties-路径-propertynames.md))
+`string`
 
-any of
+## 1 Constraints
 
-* [Untitled undefined type in Registry 配置](registry-properties-路径-propertynames-anyof-0.md "check type definition")
+**enum**: the value of this property must be equal to one of the following values:
 
-* [注册项类型](registry-properties-路径-propertynames-anyof-注册项类型.md "check type definition")
+| Value          | Explanation |
+| :------------- | :---------- |
+| `"component"`  |             |
+| `"composable"` |             |
+| `"block"`      |             |
+| `"layout"`     |             |
+| `"page"`       |             |
+| `"util"`       |             |
+| `"theme"`      |             |

@@ -1,4 +1,4 @@
-# 路径 Schema
+# 默认路径映射 Schema
 
 ```txt
 undefined#/properties/defaultPaths
@@ -12,7 +12,7 @@ undefined#/properties/defaultPaths
 
 ## defaultPaths Type
 
-`object` ([路径](registry-properties-路径.md))
+`object` ([默认路径映射](registry-properties-默认路径映射.md))
 
 ## defaultPaths Examples
 
@@ -25,9 +25,9 @@ undefined#/properties/defaultPaths
 
 # defaultPaths Properties
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                                              |
-| :-------------------- | :------- | :------- | :------------- | :---------------------------------------------------------------------------------------------------------------------- |
-| Additional Properties | `string` | Optional | cannot be null | [Registry 配置](registry-properties-路径-additionalproperties.md "undefined#/properties/defaultPaths/additionalProperties") |
+| Property              | Type     | Required | Nullable       | Defined by                                                                                                                  |
+| :-------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------- |
+| Additional Properties | `string` | Optional | cannot be null | [Registry 配置](registry-properties-默认路径映射-additionalproperties.md "undefined#/properties/defaultPaths/additionalProperties") |
 
 ## Additional Properties
 
@@ -41,7 +41,7 @@ Additional properties are allowed, as long as they follow this schema:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-路径-additionalproperties.md "undefined#/properties/defaultPaths/additionalProperties")
+* defined in: [Registry 配置](registry-properties-默认路径映射-additionalproperties.md "undefined#/properties/defaultPaths/additionalProperties")
 
 ### additionalProperties Type
 

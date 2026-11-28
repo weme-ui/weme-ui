@@ -40,11 +40,3 @@ The default value is:
 ```json
 "on-depended"
 ```
-
-```json
-"on-init"
-```
-
-```json
-"on-depended"
-```

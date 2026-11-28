@@ -20,45 +20,20 @@ undefined#/properties/registries/items
 {
   "repo": "https://github.com/weme-ui/slim",
   "registry": "weme-ui/slim",
-  "prefix": "ui"
+  "prefix": "ui",
+  "default": true
 }
 ```
 
 # items Properties
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                                                             |
-| :-------------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| [repo](#repo)         | `string` | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-仓库.md "undefined#/properties/registries/items/properties/repo")           |
-| [registry](#registry) | `string` | Required | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-registry.md "undefined#/properties/registries/items/properties/registry") |
-| [prefix](#prefix)     | `string` | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-前缀.md "undefined#/properties/registries/items/properties/prefix")         |
-
-## repo
-
-托管该 registry 的源仓库。当 registry 本地尚不可用时，用于解析并拉取内容。
-
-`repo`
-
-* is optional
-
-* Type: `string` ([仓库](config-properties-registries-已注册的-registry-properties-仓库.md))
-
-* cannot be null
-
-* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-仓库.md "undefined#/properties/registries/items/properties/repo")
-
-### repo Type
-
-`string` ([仓库](config-properties-registries-已注册的-registry-properties-仓库.md))
-
-### repo Constraints
-
-**minimum length**: the minimum number of characters for this string is: `1`
-
-### repo Examples
-
-```json
-"https://github.com/weme-ui/slim"
-```
+| Property              | Type      | Required | Nullable       | Defined by                                                                                                                             |
+| :-------------------- | :-------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| [registry](#registry) | `string`  | Required | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-registry.md "undefined#/properties/registries/items/properties/registry") |
+| [repo](#repo)         | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-仓库.md "undefined#/properties/registries/items/properties/repo")           |
+| [branch](#branch)     | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-分支.md "undefined#/properties/registries/items/properties/branch")         |
+| [prefix](#prefix)     | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-前缀.md "undefined#/properties/registries/items/properties/prefix")         |
+| [default](#default)   | `boolean` | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-默认.md "undefined#/properties/registries/items/properties/default")        |
 
 ## registry
 
@@ -93,15 +68,67 @@ undefined#/properties/registries/items
 ### registry Examples
 
 ```json
-"weme-ui/core"
-```
-
-```json
 "weme-ui/slim"
 ```
 
+## repo
+
+托管该 registry 的源仓库。当 registry 本地尚不可用时，用于解析并拉取内容。
+
+`repo`
+
+* is optional
+
+* Type: `string` ([仓库](config-properties-registries-已注册的-registry-properties-仓库.md))
+
+* cannot be null
+
+* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-仓库.md "undefined#/properties/registries/items/properties/repo")
+
+### repo Type
+
+`string` ([仓库](config-properties-registries-已注册的-registry-properties-仓库.md))
+
+### repo Constraints
+
+**minimum length**: the minimum number of characters for this string is: `1`
+
+### repo Examples
+
 ```json
-"weme-ui/slim"
+"https://github.com/weme-ui/slim"
+```
+
+```json
+"https://github.com/weme-ui/slim#v2"
+```
+
+## branch
+
+要拉取的仓库分支。
+
+`branch`
+
+* is optional
+
+* Type: `string` ([分支](config-properties-registries-已注册的-registry-properties-分支.md))
+
+* cannot be null
+
+* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-分支.md "undefined#/properties/registries/items/properties/branch")
+
+### branch Type
+
+`string` ([分支](config-properties-registries-已注册的-registry-properties-分支.md))
+
+### branch Constraints
+
+**minimum length**: the minimum number of characters for this string is: `1`
+
+### branch Examples
+
+```json
+"v2"
 ```
 
 ## prefix
@@ -130,4 +157,28 @@ undefined#/properties/registries/items
 
 ```json
 "ui"
+```
+
+## default
+
+是否将该 registry 设置为默认 registry。
+
+`default`
+
+* is optional
+
+* Type: `boolean` ([默认](config-properties-registries-已注册的-registry-properties-默认.md))
+
+* cannot be null
+
+* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-默认.md "undefined#/properties/registries/items/properties/default")
+
+### default Type
+
+`boolean` ([默认](config-properties-registries-已注册的-registry-properties-默认.md))
+
+### default Examples
+
+```json
+true
 ```

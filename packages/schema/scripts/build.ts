@@ -2,14 +2,10 @@ import type { GenericSchema } from 'valibot'
 import { toJsonSchema } from '@valibot/to-json-schema'
 import { existsSync, mkdirSync, writeFileSync } from 'node:fs'
 import { join, resolve } from 'node:path'
-import {
-  CONFIG_SCHEMA_FILENAME,
-  LOCKFILE_SCHEMA_FILENAME,
-  ProjectConfigSchema,
-  ProjectLockFileSchema,
-  REGISTRY_SCHEMA_FILENAME,
-  RegistryConfigSchema,
-} from '../src'
+import { CONFIG_SCHEMA_FILENAME, LOCKFILE_SCHEMA_FILENAME, REGISTRY_SCHEMA_FILENAME } from '../src'
+import { ProjectConfigSchema } from '../src/json-schema/project-config-schema'
+import { ProjectLockFileSchema } from '../src/json-schema/project-lockfile-schema'
+import { RegistryConfigSchema } from '../src/json-schema/registry-config-schema'
 
 interface BuildInfo {
   name: string

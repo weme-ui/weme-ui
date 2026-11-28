@@ -24,14 +24,6 @@ undefined#/properties/items/items/properties/cssVars
 }
 ```
 
-```json
-{
-  "card": {
-    "bg-color": "oklch(0.55 0.2 250)"
-  }
-}
-```
-
 # cssVars Properties
 
 | Property              | Type     | Required | Nullable       | Defined by                                                                                                                                                                   |

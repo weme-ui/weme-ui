@@ -30,7 +30,7 @@
 
 * [主色调](./config-properties-unocss-扩展-properties-自定义颜色-properties-主色调.md "项目主题的主色调 token。键为 token 名，值为 CSS 颜色字符串，通常使用 oklch。") – `undefined#/properties/unocss/properties/colors/properties/accent`
 
-* [主题配置](./config-properties-主题配置.md "项目主题配置。声明启用的主题色、中性色与色盘，用于构建主题变量。") – `undefined#/properties/theme`
+* [主题配置](./config-properties-主题配置.md "项目主题配置。声明启用的主题色、中性色，用于构建主题变量。") – `undefined#/properties/theme`
 
 * [元数据](./registry-properties-items-registry-item-properties-元数据.md "供工具链与文档使用的任意键值元数据。文档展示字段使用 \"docs") – `undefined#/properties/items/items/properties/meta`
 
@@ -42,9 +42,9 @@
 
 * [自定义颜色](./config-properties-unocss-扩展-properties-自定义颜色.md "项目自定义的颜色 token。") – `undefined#/properties/unocss/properties/colors`
 
-* [路径](./config-properties-路径.md "将 registry item 类型映射到安装目标路径。用 \"\" 作为根路径别名。路径可使用别名，例如 \"/components\"。") – `undefined#/properties/paths`
+* [路径配置](./config-properties-路径配置.md "项目路径配置。将 registry item 类型映射到安装目标路径。用 \"\" 作为根路径别名。路径可使用别名，例如 \"/components\"。") – `undefined#/properties/paths`
 
-* [路径](./registry-properties-路径.md "将 registry item 类型映射到安装目标路径。用 \"\" 作为根路径别名。路径可使用别名，例如 \"/components\"。") – `undefined#/properties/defaultPaths`
+* [默认路径映射](./registry-properties-默认路径映射.md "将 registry item 类型映射到安装目标路径。用 \"\" 作为根路径别名。路径可使用别名，例如 \"/components\"。") – `undefined#/properties/defaultPaths`
 
 ### Arrays
 
@@ -73,8 +73,6 @@
 * [文件](./lockfile-properties-items-已安装-item-properties-文件.md "为该 item 写入项目的文件列表，每项含 registry 源路径与项目目标路径。") – `undefined#/properties/items/items/properties/files`
 
 * [文件](./registry-properties-items-registry-item-properties-文件.md "构成该 registry item 的文件列表。至少应列出主要源文件。") – `undefined#/properties/items/items/properties/files`
-
-* [色盘](./config-properties-主题配置-properties-色盘.md "项目启用的色盘列表，用于图标、图示等视觉元素的颜色选择。") – `undefined#/properties/theme/properties/colorPalettes`
 
 * [贡献者](./registry-properties-贡献者.md "参与该 registry 的贡献者列表。通常为姓名，可选附带邮箱。") – `undefined#/properties/contributors`
 

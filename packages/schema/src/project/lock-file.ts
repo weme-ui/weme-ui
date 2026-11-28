@@ -13,222 +13,89 @@ import { ProjectAddedRegistrySchema } from './schema'
  *
  * @category Project
  */
-export const ProjectAddedItemFileSchema = v.pipe(
-  v.object({
-    kind: v.pipe(
-      RegistryItemFileSchema.entries.kind,
-      v.metadata({
-        title: '文件种类',
-        description:
-          '文件在 registry item 中的角色。"file" 为主源码；"doc"、"example"、"test" 分别标记配套文档、示例与测试。',
-        examples: ['file', 'doc', 'example', 'test'],
-      }),
-    ),
+export const ProjectAddedItemFileSchema = v.object({
+  /**
+   * 注册项文件类型
+   */
+  kind: RegistryItemFileSchema.entries.kind,
 
-    /**
-     * 注册项文件源路径
-     */
-    source: v.pipe(
-      RegistryItemFileSchema.entries.path,
-      v.metadata({
-        title: '源路径',
-        description: '文件在 registry 包内的原始路径，相对于 registry 根目录。',
-        examples: ['components/button/button.vue', 'composables/use-toggle.ts'],
-      }),
-    ),
+  /**
+   * 注册项文件源路径
+   */
+  source: RegistryItemFileSchema.entries.path,
 
-    /**
-     * 注册项文件目标路径
-     */
-    dest: v.pipe(
-      NonEmptyTrimmedString,
-      v.metadata({
-        title: '目标路径',
-        description: '安装该 item 时文件在项目中写入的路径。',
-        examples: ['src/components/ui/button/button.vue', 'src/composables/use-toggle/index.ts'],
-      }),
-    ),
-  }),
-  v.metadata({
-    title: '已安装文件',
-    description: '锁定文件中记录的单个文件：来自 registry 的源路径，以及写入项目的目标路径。',
-    examples: [
-      {
-        source: 'components/button/button.vue',
-        dest: 'src/components/ui/button/button.vue',
-      },
-    ],
-  }),
-)
+  /**
+   * 注册项文件目标路径
+   */
+  dest: NonEmptyTrimmedString,
+})
 
 /**
  * 已添加的注册项目
  *
  * @category Project
  */
-export const ProjectAddedItemSchema = v.pipe(
-  v.object({
-    /**
-     * 已添加的注册项目名称
-     */
-    name: v.pipe(
-      NonEmptyTrimmedString,
-      v.metadata({
-        title: '名称',
-        description: '该已安装 item 的名称。',
-        examples: ['button'],
-      }),
-    ),
+export const ProjectAddedItemSchema = v.object({
+  /**
+   * 已添加的注册项目名称
+   */
+  name: NonEmptyTrimmedString,
 
-    /**
-     * 注册项类型
-     *
-     * @default 'component'
-     * @optional
-     */
-    type: v.optional(RegistryItemTypeEnum, 'component'),
+  /**
+   * 注册项类型
+   *
+   * @default 'component'
+   * @optional
+   */
+  type: v.optional(RegistryItemTypeEnum, 'component'),
 
-    /**
-     * 已添加的注册中心名称
-     */
-    registry: v.pipe(
-      ProjectAddedRegistrySchema.entries.registry,
-      v.metadata({
-        title: 'Registry',
-        description: '该已安装 item 来源的 registry，形式为 "owner/registry"。',
-        examples: ['weme-ui/slim'],
-      }),
-    ),
+  /**
+   * 已添加的注册中心名称
+   */
+  registry: ProjectAddedRegistrySchema.entries.registry,
 
-    /**
-     * 注册中心仓库地址
-     */
-    repo: v.pipe(
-      ProjectAddedRegistrySchema.entries.repo,
-      v.metadata({
-        title: '仓库',
-        description: '安装该 item 时解析所得的 registry 源仓库。',
-        examples: ['https://github.com/weme-ui/slim'],
-      }),
-    ),
+  /**
+   * 已添加的注册项目文件列表
+   */
+  files: v.array(ProjectAddedItemFileSchema),
 
-    /**
-     * 注册项目安装前缀，用于区分不同注册项目
-     */
-    prefix: v.pipe(
-      ProjectAddedRegistrySchema.entries.prefix,
-      v.metadata({
-        title: '前缀',
-        description:
-          '安装该 item 时应用的前缀，用于在同一项目存在多个 registry 时隔离文件命名空间。',
-        examples: ['ui'],
-      }),
-    ),
+  /**
+   * 注册中心仓库地址
+   *
+   * @optional
+   */
+  repo: ProjectAddedRegistrySchema.entries.repo,
 
-    /**
-     * 已添加的注册项目文件列表
-     */
-    files: v.pipe(
-      v.array(ProjectAddedItemFileSchema),
-      v.metadata({
-        title: '文件',
-        description: '为该 item 写入项目的文件列表，每项含 registry 源路径与项目目标路径。',
-        examples: [
-          {
-            source: 'components/button/button.vue',
-            dest: 'src/components/ui/button/button.vue',
-          },
-        ],
-      }),
-    ),
-  }),
-  v.metadata({
-    title: '已安装 item',
-    description: '已安装进项目的 registry item。记录来源 registry 以及实际写入的文件。',
-    examples: [
-      {
-        registry: 'weme-ui/slim',
-        repo: 'https://github.com/weme-ui/slim',
-        prefix: 'ui',
-        files: [
-          {
-            source: 'components/button/button.vue',
-            dest: 'src/components/ui/button/button.vue',
-          },
-        ],
-      },
-    ],
-  }),
-)
+  /**
+   * 仓库分支
+   *
+   * @optional
+   */
+  branch: ProjectAddedRegistrySchema.entries.branch,
+
+  /**
+   * 注册项目安装前缀，用于区分不同注册项目
+   *
+   * @optional
+   */
+  prefix: ProjectAddedRegistrySchema.entries.prefix,
+})
 
 /**
  * 项目锁定文件
  *
  * @category Project
  */
-export const ProjectLockFileSchema = v.pipe(
-  v.object({
-    /**
-     * 项目锁定文件 JSON Schema
-     *
-     * @default LOCKFILE_SCHEMA_URL
-     */
-    $schema: v.optional(
-      v.pipe(
-        TrimmedURLString,
-        v.metadata({
-          title: 'Schema',
-          description:
-            '用于校验该项目锁定文件的 JSON Schema URL。编辑器与工具链据此提供补全与校验。',
-          examples: [LOCKFILE_SCHEMA_URL],
-        }),
-      ),
-      LOCKFILE_SCHEMA_URL,
-    ),
+export const ProjectLockFileSchema = v.object({
+  /**
+   * 项目锁定文件 JSON Schema
+   *
+   * @default LOCKFILE_SCHEMA_URL
+   */
+  $schema: v.optional(TrimmedURLString, LOCKFILE_SCHEMA_URL),
 
-    /**
-     * 已添加的注册项目列表
-     */
-    items: v.pipe(
-      v.array(ProjectAddedItemSchema),
-      v.metadata({
-        title: 'Items',
-        description: '当前已安装进项目的 registry items。用于在更新时追踪来源与已安装文件位置。',
-        examples: [
-          {
-            registry: 'weme-ui/slim',
-            prefix: 'ui',
-            files: [
-              {
-                source: 'components/button/button.vue',
-                dest: 'src/components/ui/button/button.vue',
-              },
-            ],
-          },
-        ],
-      }),
-    ),
-  }),
-  v.metadata({
-    title: '项目锁定文件',
-    description:
-      '记录已安装进 Weme UI 项目的 registry items，包括来源 registry 以及磁盘上写入的具体文件。',
-    examples: [
-      {
-        $schema: LOCKFILE_SCHEMA_URL,
-        items: [
-          {
-            registry: 'weme-ui/slim',
-            prefix: 'ui',
-            files: [
-              {
-                source: 'components/button/button.vue',
-                dest: 'src/components/ui/button/button.vue',
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  }),
-)
+  /**
+   * 已添加的注册项目列表
+   */
+  items: v.array(ProjectAddedItemSchema),
+})

@@ -23,7 +23,3 @@ undefined#/properties/items/items/properties/prefix
 ```json
 "ui"
 ```
-
-```json
-"ui"
-```

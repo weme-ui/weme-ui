@@ -36,8 +36,8 @@ Weme UI 项目配置。声明安装路径、已注册的 registries，以及可�
 | Property                  | Type     | Required | Nullable       | Defined by                                                                 |
 | :------------------------ | :------- | :------- | :------------- | :------------------------------------------------------------------------- |
 | [$schema](#schema)        | `string` | Optional | cannot be null | [项目配置](config-properties-schema.md "undefined#/properties/$schema")        |
-| [paths](#paths)           | `object` | Optional | cannot be null | [项目配置](config-properties-路径.md "undefined#/properties/paths")              |
-| [registries](#registries) | `array`  | Optional | cannot be null | [项目配置](config-properties-registries.md "undefined#/properties/registries") |
+| [paths](#paths)           | `object` | Optional | cannot be null | [项目配置](config-properties-路径配置.md "undefined#/properties/paths")            |
+| [registries](#registries) | `array`  | Required | cannot be null | [项目配置](config-properties-registries.md "undefined#/properties/registries") |
 | [theme](#theme)           | `object` | Optional | cannot be null | [项目配置](config-properties-主题配置.md "undefined#/properties/theme")            |
 | [unocss](#unocss)         | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展.md "undefined#/properties/unocss")      |
 
@@ -79,21 +79,21 @@ The default value is:
 
 ## paths
 
-将 registry item 类型映射到安装目标路径。用 "~~" 作为根路径别名。路径可使用别名，例如 "~~/components"。
+项目路径配置。将 registry item 类型映射到安装目标路径。用 "~~" 作为根路径别名。路径可使用别名，例如 "~~/components"。
 
 `paths`
 
 * is optional
 
-* Type: `object` ([路径](config-properties-路径.md))
+* Type: `object` ([路径配置](config-properties-路径配置.md))
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-路径.md "undefined#/properties/paths")
+* defined in: [项目配置](config-properties-路径配置.md "undefined#/properties/paths")
 
 ### paths Type
 
-`object` ([路径](config-properties-路径.md))
+`object` ([路径配置](config-properties-路径配置.md))
 
 ### paths Examples
 
@@ -110,7 +110,7 @@ The default value is:
 
 `registries`
 
-* is optional
+* is required
 
 * Type: `object[]` ([已注册的 Registry](config-properties-registries-已注册的-registry.md))
 
@@ -134,7 +134,7 @@ The default value is:
 
 ## theme
 
-项目主题配置。声明启用的主题色、中性色与色盘，用于构建主题变量。
+项目主题配置。声明启用的主题色、中性色，用于构建主题变量。
 
 `theme`
 
@@ -161,10 +161,6 @@ The default value is:
   "neutralColors": [
     "stone",
     "slate"
-  ],
-  "colorPalettes": [
-    "neutral",
-    "rose"
   ]
 }
 ```

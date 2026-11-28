@@ -19,14 +19,6 @@ undefined#/properties/unocss/properties/cssVars
 ```json
 {
   "card": {
-    "bg-color": "oklch(0.55 0.2 250)"
-  }
-}
-```
-
-```json
-{
-  "card": {
     "radius": "0.75rem"
   }
 }

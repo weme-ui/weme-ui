@@ -1,13 +1,15 @@
-// oxlint-disable no-await-in-loop
 import { defineCommand } from 'citty'
 import { resolve } from 'node:path/posix'
 import { cwd, exit } from 'node:process'
 import { installDependencies } from 'nypm'
-import ora from 'ora'
-import { callWhen, parseRepoURL, Project, randomColor, unwrapError, useRegistry } from '../../utils'
-import { generateDefaultConfig } from './config'
-import { cloneTemplateRepository, initProjectTemplate } from './template'
-import { generateDefaultUnoCSSConfigs } from './unocss'
+import { DEFAULT_ITEM_FILE_KINDS } from '../../constants'
+import { parseRegistryItemName, useOutput, useProject, useRegistry } from '../../utils'
+import {
+  cloneTemplateRepository,
+  generateDefaultUnoCSSConfigs,
+  generateProjectConfigFile,
+  initializeProjectStructure,
+} from './handler'
 
 /**
  * 初始化项目
@@ -24,101 +26,109 @@ export default defineCommand({
       description: 'Change working directory to the project root.',
       default: cwd(),
     },
-    repo: {
+    registry: {
       type: 'string',
-      description: 'Specify the registry repository of the project.',
+      description: 'Specify the registry of the project.',
       valueHint: 'weme-ui/slim',
+      default: 'weme-ui/slim',
+    },
+    json: {
+      type: 'boolean',
+      description: 'Output the result as JSON.',
+      default: false,
     },
   },
 
   async run({ args }) {
     const cwd = resolve(args.cwd)
+    const output = useOutput({ json: args.json })
 
     try {
-      const project = new Project(cwd)
+      const project = useProject(cwd)
 
       if (await project.isInitialized()) {
         throw new Error('Weme UI is already initialized')
       }
 
-      const spinner = ora({ text: 'Initializing Weme UI project...' }).start()
+      output.start('Initializing Weme UI project...')
 
-      const { name, branch } = parseRepoURL(args.repo)
-
-      // 1. Initialize project from clone template repository
-      await callWhen(!(await project.hasPackageJson()), async () => {
-        spinner.color = randomColor()
-        spinner.text = 'Cloning Weme UI template repository...'
+      // 1️⃣ Clone template repository
+      await output.when(!(await project.hasPackageJson()), async () => {
+        output.spinner().step('Cloning Weme UI template repository...')
         await cloneTemplateRepository(cwd)
 
-        spinner.text = 'Initializing Weme UI project structure...'
-        spinner.color = randomColor()
-        await initProjectTemplate(cwd)
+        output.spinner().step('Initializing Weme UI project structure...')
+        await initializeProjectStructure(cwd)
       })
 
-      // 2. Generate the default project config file
-      await callWhen(!(await project.hasProjectConfig()), async () => {
-        spinner.text = 'Generating project config file...'
-        spinner.color = randomColor()
-        await generateDefaultConfig(cwd, args.repo)
+      // 2️⃣ Generate the default project config file
+      await output.when(!(await project.hasProjectConfig()), async () => {
+        output.spinner().step('Generating project config file...')
+        await generateProjectConfigFile(cwd, args.registry)
       })
 
-      // 3. Generate the default UnoCSS config file
-      await callWhen(!(await project.hasUnoConfig()), async () => {
-        spinner.color = randomColor()
-        spinner.text = 'Generating UnoCSS config file...'
+      // 3️⃣ Generate the default UnoCSS config file
+      await output.when(await project.hasProjectConfig(), async () => {
+        output.spinner().step('Generating UnoCSS config file...')
         await generateDefaultUnoCSSConfigs(cwd)
       })
 
-      // 4. Install dependencies
-      await callWhen(await project.hasPackageJson(), async () => {
-        spinner.text = 'Install dependencies...'
-        spinner.color = randomColor()
-        await installDependencies({
+      // 4️⃣ Install package dependencies
+      const installed = await output.when(await project.hasPackageJson(), async () => {
+        output.spinner().step('Installing package dependencies...')
+
+        const result = await installDependencies({
           cwd,
           silent: true,
         })
+
+        return result.exec !== undefined
       })
 
-      // 5. Add dependencies to the project
-      await callWhen(await project.hasPackageJson(), async () => {
-        const registry = useRegistry(name, branch)
-
-        spinner.text = 'Adding dependencies to the project...'
-        spinner.color = randomColor()
-        const dependencies = await registry.dependencies()
-        if (dependencies.length > 0) {
-          await project.addDependencies(dependencies)
-        }
-
-        spinner.text = 'Adding dev dependencies to the project...'
-        spinner.color = randomColor()
-        const devDependencies = await registry.devDependencies()
-        if (devDependencies.length > 0) {
-          await project.addDevDependencies(devDependencies)
-        }
+      // 5️⃣ Prepare init context
+      const context = await output.when(!!installed, async () => {
+        output.spinner().step('Preparing init context...')
+        return await useRegistry(args.registry).getInitContext()
       })
 
-      // 6. Add `on-init` items to the project
-      await callWhen(await project.hasPackageJson(), async () => {
-        const registry = useRegistry(name, branch)
+      // 6️⃣ Install registry package dependencies
+      await output.when(context !== undefined, async () => {
+        if (context !== undefined) {
+          output.spinner().step('Installing registry NPM package dependencies...')
 
-        spinner.text = 'Adding `on-init` items to the project...'
-        spinner.color = randomColor()
-        const onInitItems = await registry.getItems((item) => item.when === 'on-init')
-        if (onInitItems.length > 0) {
-          for (const item of onInitItems) {
-            const itemName = `${name}/${item.name}`
-            if (!(await project.hasAddedItem(itemName))) {
-              await project.addItem(itemName)
-            }
+          if (context.dependencies.length > 0) {
+            await project.addDependencies(context.dependencies)
+          }
+          if (context.devDependencies.length > 0) {
+            await project.addDevDependencies(context.devDependencies)
           }
         }
       })
 
-      spinner.succeed('Project initialized successfully')
+      // 7️⃣ Add default items to the project
+      await output.when(context !== undefined, async () => {
+        if (context !== undefined) {
+          const parsed = parseRegistryItemName(args.registry)
+
+          await project.addItems(
+            context.items,
+            DEFAULT_ITEM_FILE_KINDS,
+            parsed.registry,
+            parsed.repo,
+            parsed.branch,
+          )
+        }
+      })
+
+      // 8️⃣ After init tasks
+      await output.when(await project.isInitialized(), async () => {
+        output.spinner().step('Running after init tasks...')
+        await project.tryFormat()
+      })
+
+      output.done('Project initialized successfully')
     } catch (err) {
-      console.error(unwrapError(err))
+      output.error(err)
       exit(1)
     }
   },

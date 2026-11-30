@@ -34,6 +34,7 @@ export default defineConfig({
     'node_modules',
     'templates',
     'docs',
+    'packages/cli/test',
     'packages/unocss-preset/playground',
     '*.tsbuildinfo',
     'bun.lock',

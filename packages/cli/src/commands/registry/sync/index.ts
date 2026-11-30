@@ -9,6 +9,7 @@ import {
   resolveRegistryPaths,
   scanPath,
   useOutput,
+  usePackageJson,
   writeRegistryJson,
 } from '../../../utils'
 
@@ -121,6 +122,9 @@ export default defineCommand({
       }
 
       writeRegistryJson(cwd, registryConfig)
+
+      const pkg = usePackageJson(cwd)
+      await pkg.runScript('format')
 
       output.done(
         `${newItems.length} new items, ${changedItems.length} changed items, ${items.length} total items`,

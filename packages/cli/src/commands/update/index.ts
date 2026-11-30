@@ -124,6 +124,7 @@ export default defineCommand({
 
           if (confirmed.length > 0) {
             await project.updateItems(confirmed)
+            await project.tryFormat()
           }
         }
       })

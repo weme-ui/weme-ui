@@ -99,7 +99,7 @@ class PackageJson {
 
     if (
       packageJson === null ||
-      (packageJson && Object.keys(packageJson.scripts ?? {}).includes(name))
+      !(packageJson !== null && Object.keys(packageJson.scripts ?? {}).includes(name))
     ) {
       return
     }

@@ -2,6 +2,26 @@
 
 6.0.0 之前的变更仍写在各包的 CHANGELOG.md。
 
+## v6.3.2
+
+[compare changes](https://github.com/weme-ui/weme-ui/compare/v6.3.1...v6.3.2)
+
+### 🚀 Enhancements
+
+- **cli:** Add formatting step after item updates in add and update commands ([d9cd3d57](https://github.com/weme-ui/weme-ui/commit/d9cd3d57))
+- **cli:** Update prefix handling for non-component items and add refreshItems method ([b6bee81f](https://github.com/weme-ui/weme-ui/commit/b6bee81f))
+- **cli:** Refactor lockfile item matching logic and add refreshItems method ([ea415905](https://github.com/weme-ui/weme-ui/commit/ea415905))
+- **cli:** Ensure items are refreshed and formatted after updates ([2efdbd6e](https://github.com/weme-ui/weme-ui/commit/2efdbd6e))
+- **cli:** Enhance lockfile tests for item deduplication and differentiation by repo/branch ([bb7cada2](https://github.com/weme-ui/weme-ui/commit/bb7cada2))
+
+### 🩹 Fixes
+
+- **cli:** Rename binary from 'weme-ui' to 'weme-cli' ([243a681f](https://github.com/weme-ui/weme-ui/commit/243a681f))
+
+### ❤️ Contributors
+
+- Yubai ([@xiaoshop](https://github.com/xiaoshop))
+
 ## v6.3.1
 
 [compare changes](https://github.com/weme-ui/weme-ui/compare/v6.3.0...v6.3.1)

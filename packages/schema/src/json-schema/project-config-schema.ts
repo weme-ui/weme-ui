@@ -99,53 +99,55 @@ export const ProjectUnoCSSConfigSchema = v.pipe(
     /**
      * 自定义颜色
      */
-    colors: v.pipe(
-      v.object({
-        /**
-         * 主色调
-         *
-         * @optional
-         */
-        accent: v.optional(
-          v.pipe(
-            ThemeColorAliasMap,
-            v.metadata({
-              title: '主色调',
-              description:
-                '项目主题的主色调 token。键为 token 名，值为 CSS 颜色字符串，通常使用 oklch。',
-              examples: [{ brand: 'oklch(0.55 0.2 250)', secondary: 'oklch(0.7 0.15 40)' }],
-            }),
+    colors: v.optional(
+      v.pipe(
+        v.object({
+          /**
+           * 主色调
+           *
+           * @optional
+           */
+          accent: v.optional(
+            v.pipe(
+              ThemeColorAliasMap,
+              v.metadata({
+                title: '主色调',
+                description:
+                  '项目主题的主色调 token。键为 token 名，值为 CSS 颜色字符串，通常使用 oklch。',
+                examples: [{ brand: 'oklch(0.55 0.2 250)', secondary: 'oklch(0.7 0.15 40)' }],
+              }),
+            ),
           ),
-        ),
 
-        /**
-         * 中性色
-         *
-         * @optional
-         */
-        neutral: v.optional(
-          v.pipe(
-            ThemeColorAliasMap,
-            v.metadata({
-              title: '中性色',
-              description:
-                '项目主题的中性（灰阶）色 token。键为 token 名，值为 CSS 颜色字符串，通常使用 oklch。',
-              examples: [{ stone: 'oklch(0.2 0 0)' }],
-            }),
+          /**
+           * 中性色
+           *
+           * @optional
+           */
+          neutral: v.optional(
+            v.pipe(
+              ThemeColorAliasMap,
+              v.metadata({
+                title: '中性色',
+                description:
+                  '项目主题的中性（灰阶）色 token。键为 token 名，值为 CSS 颜色字符串，通常使用 oklch。',
+                examples: [{ stone: 'oklch(0.2 0 0)' }],
+              }),
+            ),
           ),
-        ),
-      }),
-      v.metadata({
-        title: '自定义颜色',
-        description: '项目自定义的颜色 token。',
-        examples: [
-          {
-            brand: 'oklch(0.55 0.2 250)',
-            secondary: 'oklch(0.7 0.15 40)',
-            stone: 'oklch(0.2 0 0)',
-          },
-        ],
-      }),
+        }),
+        v.metadata({
+          title: '自定义颜色',
+          description: '项目自定义的颜色 token。',
+          examples: [
+            {
+              brand: 'oklch(0.55 0.2 250)',
+              secondary: 'oklch(0.7 0.15 40)',
+              stone: 'oklch(0.2 0 0)',
+            },
+          ],
+        }),
+      ),
     ),
 
     /**

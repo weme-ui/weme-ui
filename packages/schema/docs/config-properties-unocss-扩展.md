@@ -18,7 +18,7 @@ undefined#/properties/unocss
 
 | Property            | Type     | Required | Nullable       | Defined by                                                                                                 |
 | :------------------ | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------- |
-| [colors](#colors)   | `object` | Required | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色.md "undefined#/properties/unocss/properties/colors")   |
+| [colors](#colors)   | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色.md "undefined#/properties/unocss/properties/colors")   |
 | [cssVars](#cssvars) | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-css-变量.md "undefined#/properties/unocss/properties/cssVars") |
 
 ## colors
@@ -27,7 +27,7 @@ undefined#/properties/unocss
 
 `colors`
 
-* is required
+* is optional
 
 * Type: `object` ([自定义颜色](config-properties-unocss-扩展-properties-自定义颜色.md))
 

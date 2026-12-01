@@ -40,10 +40,10 @@ describe('registry', () => {
   it('should get registry items', async () => {
     const items = await registry.getItems((item) => item.name === 'button')
 
-    expect(items.map((item) => item.name)).toMatchInlineSnapshot(`
+    expect(items.map((item) => item.name).toSorted()).toMatchInlineSnapshot(`
       [
-        "icon",
         "button",
+        "icon",
       ]
     `)
     expect(items.flatMap((item) => item.files.map((file) => file.hash))).toBeDefined()

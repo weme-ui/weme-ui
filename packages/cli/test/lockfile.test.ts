@@ -94,4 +94,102 @@ describe('lockfile', () => {
     expect(item).toHaveProperty('prefix', undefined)
     expect(item?.files).toHaveLength(1)
   })
+
+  it('should dedupe items with the same registry and name', async () => {
+    await lockfile.updateItems([
+      addedItem('utils', {
+        files: [
+          {
+            kind: 'file',
+            source: 'src/utils/styles.ts',
+            dest: 'src/utils/styles.ts',
+          },
+        ],
+      }),
+      addedItem('utils'),
+    ])
+
+    const updated = await lockfile.getAddedItems()
+
+    expect(updated).toHaveLength(1)
+    expect(updated[0]?.files).toHaveLength(1)
+    expect(updated[0]?.files[0]).toHaveProperty('source', 'src/utils/props.ts')
+  })
+
+  it('should keep items that differ by repo or branch', async () => {
+    await lockfile.updateItems([
+      addedItem('utils', {
+        repo: 'https://github.com/weme-ui/slim#dev',
+        branch: 'dev',
+      }),
+      addedItem('utils', {
+        repo: 'https://github.com/weme-ui/slim#next',
+        branch: 'next',
+      }),
+      addedItem('utils', { branch: 'dev' }),
+      addedItem('utils', { branch: 'next' }),
+    ])
+
+    const updated = await lockfile.getAddedItems()
+
+    expect(updated).toHaveLength(5)
+    expect(updated.filter((item) => item.repo)).toHaveLength(2)
+    expect(updated.filter((item) => item.branch && !item.repo)).toHaveLength(2)
+  })
+
+  it('should dedupe items with the same repo or branch', async () => {
+    await lockfile.updateItems([
+      addedItem('utils', {
+        registry: 'weme-ui/other',
+        repo: 'https://github.com/weme-ui/slim#dev',
+        files: [
+          {
+            kind: 'file',
+            source: 'src/utils/styles.ts',
+            dest: 'src/utils/styles.ts',
+          },
+        ],
+      }),
+      addedItem('utils', {
+        repo: 'https://github.com/weme-ui/slim#dev',
+      }),
+      addedItem('button', { branch: 'dev' }),
+      addedItem('button', {
+        branch: 'dev',
+        files: [
+          {
+            kind: 'file',
+            source: 'src/utils/styles.ts',
+            dest: 'src/utils/styles.ts',
+          },
+        ],
+      }),
+    ])
+
+    const updated = await lockfile.getAddedItems()
+    const repoItems = updated.filter((item) => item.repo === 'https://github.com/weme-ui/slim#dev')
+    const branchItems = updated.filter((item) => item.name === 'button')
+
+    expect(repoItems).toHaveLength(1)
+    expect(repoItems[0]?.registry).toBe('weme-ui/slim')
+    expect(repoItems[0]?.files[0]).toHaveProperty('source', 'src/utils/props.ts')
+    expect(branchItems).toHaveLength(1)
+    expect(branchItems[0]?.files[0]).toHaveProperty('source', 'src/utils/styles.ts')
+  })
 })
+
+function addedItem(name: string, overrides: Partial<ProjectAddedItem> = {}): ProjectAddedItem {
+  return {
+    name,
+    type: 'util',
+    registry: 'weme-ui/slim',
+    files: [
+      {
+        kind: 'file',
+        source: 'src/utils/props.ts',
+        dest: 'src/utils/props.ts',
+      },
+    ],
+    ...overrides,
+  }
+}

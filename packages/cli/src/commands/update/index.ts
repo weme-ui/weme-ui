@@ -124,10 +124,12 @@ export default defineCommand({
 
           if (confirmed.length > 0) {
             await project.updateItems(confirmed)
-            await project.tryFormat()
           }
         }
       })
+
+      await project.refreshItems()
+      await project.tryFormat()
 
       output.done(`Updated successfully`)
     } catch (err) {

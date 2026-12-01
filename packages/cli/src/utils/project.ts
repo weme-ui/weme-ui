@@ -143,7 +143,7 @@ class Project {
           registry,
           repo,
           branch,
-          prefix,
+          prefix: item.type === 'component' ? prefix : undefined,
           files,
         }
       },
@@ -229,7 +229,7 @@ class Project {
           registry: item.registry,
           repo: item.repo,
           branch: item.branch,
-          prefix: item.prefix,
+          prefix: item.type === 'component' ? item.prefix : undefined,
           files,
         }
       },
@@ -280,6 +280,15 @@ class Project {
       },
       { concurrency: 5 },
     )
+  }
+
+  /**
+   * Refresh the items in the project.
+   *
+   * @returns Whether the items were refreshed.
+   */
+  async refreshItems() {
+    return await this.lockfile.refreshItems()
   }
 
   /**

@@ -14,6 +14,41 @@ import { CLI_TMP_DIR, PROJECT_LOCKFILE_FILENAME } from '../constants'
 import { sortItems } from './sort'
 import { existsFile, readFile, writeFile, parseRegistryItemName } from './utilities'
 
+/**
+ * Whether a lockfile item matches an added-item query.
+ *
+ * This is the identity used by `hasAddedItem`:
+ * - `repo` matches `repo` + `name`
+ * - otherwise `branch` matches `registry` + `branch` + `name`
+ * - otherwise `registry` + `name`
+ */
+function matchesAddedItem(
+  item: Pick<ProjectAddedItem, 'name' | 'registry' | 'repo' | 'branch'>,
+  name: string,
+  registry?: string,
+  repo?: string,
+  branch?: string,
+): boolean {
+  if (repo) return item.repo === repo && item.name === name
+  if (branch) return item.registry === registry && item.branch === branch && item.name === name
+  return item.registry === registry && item.name === name
+}
+
+/**
+ * Whether two added items are the same item.
+ *
+ * Both query directions must match, so items that differ by `repo` or `branch` stay distinct.
+ */
+function isSameAddedItem(
+  left: Pick<ProjectAddedItem, 'name' | 'registry' | 'repo' | 'branch'>,
+  right: Pick<ProjectAddedItem, 'name' | 'registry' | 'repo' | 'branch'>,
+): boolean {
+  return (
+    matchesAddedItem(left, right.name, right.registry, right.repo, right.branch) &&
+    matchesAddedItem(right, left.name, left.registry, left.repo, left.branch)
+  )
+}
+
 class Lockfile {
   /**
    * The root directory of the project.
@@ -70,11 +105,7 @@ class Lockfile {
     repo ??= parsed.repo
     branch ??= parsed.branch
 
-    return lockfile.items.some((item) => {
-      if (repo) return item.repo === repo && item.name === name
-      if (branch) return item.registry === registry && item.branch === branch && item.name === name
-      return item.registry === registry && item.name === name
-    })
+    return lockfile.items.some((item) => matchesAddedItem(item, name, registry, repo, branch))
   }
 
   /**
@@ -143,11 +174,7 @@ class Lockfile {
     repo ??= parsed.repo
     branch ??= parsed.branch
 
-    const item = lockfile.items.find((item) => {
-      if (repo) return item.repo === repo && item.name === name
-      if (branch) return item.registry === registry && item.branch === branch && item.name === name
-      return item.registry === registry && item.name === name
-    })
+    const item = lockfile.items.find((item) => matchesAddedItem(item, name, registry, repo, branch))
 
     if (!item) {
       return null
@@ -189,25 +216,37 @@ class Lockfile {
       items: [],
     }
 
-    for (const item of items) {
-      const index = lockfile.items.findIndex(
-        (i) => i.registry === item.registry && i.name === item.name,
-      )
+    const updatedItems: ProjectAddedItem[] = []
+
+    for (const item of [...lockfile.items, ...items]) {
+      const index = updatedItems.findIndex((existing) => isSameAddedItem(existing, item))
 
       if (index !== -1) {
-        lockfile.items[index] = item
+        updatedItems[index] = item
       } else {
-        lockfile.items.push(item)
+        updatedItems.push(item)
       }
     }
 
-    if (lockfile.items.length > 0) {
-      lockfile.items = sortItems(lockfile.items) as ProjectAddedItem[]
-    }
-
+    lockfile.items = sortItems(updatedItems) as ProjectAddedItem[]
     this.lockfile = lockfile
 
     return this.setItems(lockfile.items)
+  }
+
+  /**
+   * Refresh the items in the lockfile.
+   *
+   * @returns Whether the items were refreshed.
+   */
+  async refreshItems(): Promise<boolean> {
+    const lockfile = await this.schema()
+
+    if (lockfile === null) {
+      return false
+    }
+
+    return this.updateItems(lockfile.items)
   }
 
   /**

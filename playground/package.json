@@ -14,10 +14,10 @@
     "vue-router": "catalog:dev"
   },
   "devDependencies": {
-    "@iconify-json/lucide": "^1.2.162",
+    "@iconify-json/lucide": "^1.2.164",
     "@typescript/typescript6": "catalog:build",
-    "@vitejs/devtools": "^0.8.3",
-    "@vitejs/devtools-vite": "^0.8.3",
+    "@vitejs/devtools": "^0.9.1",
+    "@vitejs/devtools-vite": "^0.9.1",
     "@vitejs/plugin-vue": "catalog:dev",
     "@weme-ui/utilities": "workspace:*"
   }

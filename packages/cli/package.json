@@ -60,7 +60,7 @@
     "prepack": "bun ../../scripts/materialize-catalog.ts"
   },
   "dependencies": {
-    "@inquirer/prompts": "^8.8.1",
+    "@inquirer/prompts": "^9.0.0",
     "@weme-ui/schema": "workspace:*",
     "boxen": "^9.0.0",
     "chalk": "^6.0.1",
@@ -72,10 +72,10 @@
     "nypm": "^0.6.12",
     "ora": "^10.0.0",
     "p-filter": "^4.1.0",
-    "p-map": "^7.1.1",
+    "p-map": "^7.1.2",
     "semver": "^7.8.6",
     "strip-ansi": "^7.2.0",
-    "tinyexec": "^1.4.0",
+    "tinyexec": "^1.5.1",
     "tinyglobby": "catalog:utils",
     "ufo": "^1.6.4",
     "valibot": "catalog:utils"

@@ -100,14 +100,14 @@ export default defineCommand({
                 )
 
                 if (existsItems.length > 0) {
-                  newItems.push({
-                    ...cloneItem,
-                    items: cloneItem.items.filter((name) => !existsItems.includes(name)),
-                  })
-
                   updateItems.push({
                     ...cloneItem,
                     items: cloneItem.items.filter((name) => existsItems.includes(name)),
+                  })
+                } else {
+                  newItems.push({
+                    ...cloneItem,
+                    items: cloneItem.items.filter((name) => !existsItems.includes(name)),
                   })
                 }
               }

@@ -1,7 +1,7 @@
 # 目标路径 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files/items/properties/dest
+lockfile.schema.json#/properties/items/items/properties/files/items/properties/dest
 ```
 
 安装该 item 时文件在项目中写入的路径。

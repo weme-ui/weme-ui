@@ -1,7 +1,7 @@
 # 访问权限 Schema
 
 ```txt
-undefined#/properties/access
+registry.schema.json#/properties/access
 ```
 
 控制谁可以访问该 registry。"public" 对所有人开放；"private" 需要授权。

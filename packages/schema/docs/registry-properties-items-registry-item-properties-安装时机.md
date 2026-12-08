@@ -1,7 +1,7 @@
 # 安装时机 Schema
 
 ```txt
-undefined#/properties/items/items/properties/when
+registry.schema.json#/properties/items/items/properties/when
 ```
 
 控制被动（自动）安装时该 item 何时被安装。"on-init" 表示 registry 初始化后立即安装；"on-depended" 表示仅在其他 item 依赖它时才安装。显式安装不受影响。

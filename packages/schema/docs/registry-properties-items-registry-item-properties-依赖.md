@@ -1,7 +1,7 @@
 # 依赖 Schema
 
 ```txt
-undefined#/properties/items/items/properties/dependencies
+registry.schema.json#/properties/items/items/properties/dependencies
 ```
 
 该 item 运行时所需的 NPM 包。条目可带版本范围或 tag，例如 "vue^3.0.0" 或 "lodash\@latest"。

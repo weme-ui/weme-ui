@@ -1,7 +1,7 @@
 # 主题配置 Schema
 
 ```txt
-undefined#/properties/theme
+config.schema.json#/properties/theme
 ```
 
 项目主题配置。声明启用的主题色、中性色，用于构建主题变量。
@@ -31,10 +31,10 @@ undefined#/properties/theme
 
 # theme Properties
 
-| Property                        | Type    | Required | Nullable       | Defined by                                                                                              |
-| :------------------------------ | :------ | :------- | :------------- | :------------------------------------------------------------------------------------------------------ |
-| [accentColors](#accentcolors)   | `array` | Optional | cannot be null | [项目配置](config-properties-主题配置-properties-主题色.md "undefined#/properties/theme/properties/accentColors")  |
-| [neutralColors](#neutralcolors) | `array` | Optional | cannot be null | [项目配置](config-properties-主题配置-properties-中性色.md "undefined#/properties/theme/properties/neutralColors") |
+| Property                        | Type    | Required | Nullable       | Defined by                                                                                                       |
+| :------------------------------ | :------ | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------- |
+| [accentColors](#accentcolors)   | `array` | Optional | cannot be null | [项目配置](config-properties-主题配置-properties-主题色.md "config.schema.json#/properties/theme/properties/accentColors")  |
+| [neutralColors](#neutralcolors) | `array` | Optional | cannot be null | [项目配置](config-properties-主题配置-properties-中性色.md "config.schema.json#/properties/theme/properties/neutralColors") |
 
 ## accentColors
 
@@ -48,7 +48,7 @@ undefined#/properties/theme
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-主题配置-properties-主题色.md "undefined#/properties/theme/properties/accentColors")
+* defined in: [项目配置](config-properties-主题配置-properties-主题色.md "config.schema.json#/properties/theme/properties/accentColors")
 
 ### accentColors Type
 
@@ -76,7 +76,7 @@ undefined#/properties/theme
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-主题配置-properties-中性色.md "undefined#/properties/theme/properties/neutralColors")
+* defined in: [项目配置](config-properties-主题配置-properties-中性色.md "config.schema.json#/properties/theme/properties/neutralColors")
 
 ### neutralColors Type
 

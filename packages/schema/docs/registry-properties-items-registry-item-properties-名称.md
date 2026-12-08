@@ -1,7 +1,7 @@
 # 名称 Schema
 
 ```txt
-undefined#/properties/items/items/properties/name
+registry.schema.json#/properties/items/items/properties/name
 ```
 
 registry item 在所属 registry 内的唯一标识，必须为小写。

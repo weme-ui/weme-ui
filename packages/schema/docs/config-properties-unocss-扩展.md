@@ -1,7 +1,7 @@
 # UnoCSS 扩展 Schema
 
 ```txt
-undefined#/properties/unocss
+config.schema.json#/properties/unocss
 ```
 
 项目级 UnoCSS 主题扩展。用于自定义强调色、中性色。
@@ -16,10 +16,10 @@ undefined#/properties/unocss
 
 # unocss Properties
 
-| Property            | Type     | Required | Nullable       | Defined by                                                                                                 |
-| :------------------ | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------- |
-| [colors](#colors)   | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色.md "undefined#/properties/unocss/properties/colors")   |
-| [cssVars](#cssvars) | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-css-变量.md "undefined#/properties/unocss/properties/cssVars") |
+| Property            | Type     | Required | Nullable       | Defined by                                                                                                          |
+| :------------------ | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------ |
+| [colors](#colors)   | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色.md "config.schema.json#/properties/unocss/properties/colors")   |
+| [cssVars](#cssvars) | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-css-变量.md "config.schema.json#/properties/unocss/properties/cssVars") |
 
 ## colors
 
@@ -33,7 +33,7 @@ undefined#/properties/unocss
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-unocss-扩展-properties-自定义颜色.md "undefined#/properties/unocss/properties/colors")
+* defined in: [项目配置](config-properties-unocss-扩展-properties-自定义颜色.md "config.schema.json#/properties/unocss/properties/colors")
 
 ### colors Type
 
@@ -61,11 +61,15 @@ undefined#/properties/unocss
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-unocss-扩展-properties-css-变量.md "undefined#/properties/unocss/properties/cssVars")
+* defined in: [项目配置](config-properties-unocss-扩展-properties-css-变量.md "config.schema.json#/properties/unocss/properties/cssVars")
 
 ### cssVars Type
 
 `object` ([CSS 变量](config-properties-unocss-扩展-properties-css-变量.md))
+
+### cssVars Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in 项目配置](config-properties-unocss-扩展-properties-css-变量-propertynames.md "check type definition")
 
 ### cssVars Examples
 

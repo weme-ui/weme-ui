@@ -1,7 +1,7 @@
 # 贡献者 Schema
 
 ```txt
-undefined#/properties/contributors
+registry.schema.json#/properties/contributors
 ```
 
 参与该 registry 的贡献者列表。通常为姓名，可选附带邮箱。

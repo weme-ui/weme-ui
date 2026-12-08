@@ -1,7 +1,7 @@
 # 目标路径 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files/items/properties/target
+registry.schema.json#/properties/items/items/properties/files/items/properties/target
 ```
 
 安装该 item 时文件应写入的目标路径。省略时根据 registry 默认路径与 item type 推导。

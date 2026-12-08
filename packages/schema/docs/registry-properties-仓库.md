@@ -1,7 +1,7 @@
 # 仓库 Schema
 
 ```txt
-undefined#/properties/repository
+registry.schema.json#/properties/repository
 ```
 
 该 registry 源代码仓库的 URL。

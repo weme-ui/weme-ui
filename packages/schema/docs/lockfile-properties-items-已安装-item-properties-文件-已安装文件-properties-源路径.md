@@ -1,7 +1,7 @@
 # 源路径 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files/items/properties/source
+lockfile.schema.json#/properties/items/items/properties/files/items/properties/source
 ```
 
 文件在 registry 包内的原始路径，相对于 registry 根目录。

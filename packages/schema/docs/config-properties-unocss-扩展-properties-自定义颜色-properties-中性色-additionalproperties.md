@@ -1,7 +1,7 @@
 # Untitled string in 项目配置 Schema
 
 ```txt
-undefined#/properties/unocss/properties/colors/properties/neutral/additionalProperties
+config.schema.json#/properties/unocss/properties/colors/properties/neutral/additionalProperties
 ```
 
 

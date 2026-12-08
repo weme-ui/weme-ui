@@ -1,7 +1,7 @@
 # 路径配置 Schema
 
 ```txt
-undefined#/properties/paths
+config.schema.json#/properties/paths
 ```
 
 项目路径配置。将 registry item 类型映射到安装目标路径。用 "~~" 作为根路径别名。路径可使用别名，例如 "~~/components"。
@@ -14,6 +14,10 @@ undefined#/properties/paths
 
 `object` ([路径配置](config-properties-路径配置.md))
 
+## paths Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled undefined type in 项目配置](config-properties-路径配置-propertynames.md "check type definition")
+
 ## paths Examples
 
 ```json
@@ -25,9 +29,9 @@ undefined#/properties/paths
 
 # paths Properties
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                                |
-| :-------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------- |
-| Additional Properties | `string` | Optional | cannot be null | [项目配置](config-properties-路径配置-additionalproperties.md "undefined#/properties/paths/additionalProperties") |
+| Property              | Type     | Required | Nullable       | Defined by                                                                                                         |
+| :-------------------- | :------- | :------- | :------------- | :----------------------------------------------------------------------------------------------------------------- |
+| Additional Properties | `string` | Optional | cannot be null | [项目配置](config-properties-路径配置-additionalproperties.md "config.schema.json#/properties/paths/additionalProperties") |
 
 ## Additional Properties
 
@@ -41,7 +45,7 @@ Additional properties are allowed, as long as they follow this schema:
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-路径配置-additionalproperties.md "undefined#/properties/paths/additionalProperties")
+* defined in: [项目配置](config-properties-路径配置-additionalproperties.md "config.schema.json#/properties/paths/additionalProperties")
 
 ### additionalProperties Type
 

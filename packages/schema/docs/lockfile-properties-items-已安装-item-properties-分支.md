@@ -1,7 +1,7 @@
 # 分支 Schema
 
 ```txt
-undefined#/properties/items/items/properties/branch
+lockfile.schema.json#/properties/items/items/properties/branch
 ```
 
 要拉取的仓库分支。

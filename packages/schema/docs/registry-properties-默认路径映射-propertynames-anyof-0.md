@@ -1,7 +1,7 @@
 # Untitled undefined type in Registry 配置 Schema
 
 ```txt
-undefined#/properties/defaultPaths/propertyNames/anyOf/0
+registry.schema.json#/properties/defaultPaths/propertyNames/anyOf/0
 ```
 
 

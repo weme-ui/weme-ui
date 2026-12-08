@@ -1,7 +1,7 @@
 # Untitled string in 项目配置 Schema
 
 ```txt
-undefined#/properties/theme/properties/accentColors/items
+config.schema.json#/properties/theme/properties/accentColors/items
 ```
 
 

@@ -1,7 +1,7 @@
 # 自定义颜色 Schema
 
 ```txt
-undefined#/properties/unocss/properties/colors
+config.schema.json#/properties/unocss/properties/colors
 ```
 
 项目自定义的颜色 token。
@@ -26,10 +26,10 @@ undefined#/properties/unocss/properties/colors
 
 # colors Properties
 
-| Property            | Type     | Required | Nullable       | Defined by                                                                                                                                 |
-| :------------------ | :------- | :------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------- |
-| [accent](#accent)   | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-主色调.md "undefined#/properties/unocss/properties/colors/properties/accent")  |
-| [neutral](#neutral) | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-中性色.md "undefined#/properties/unocss/properties/colors/properties/neutral") |
+| Property            | Type     | Required | Nullable       | Defined by                                                                                                                                          |
+| :------------------ | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [accent](#accent)   | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-主色调.md "config.schema.json#/properties/unocss/properties/colors/properties/accent")  |
+| [neutral](#neutral) | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-中性色.md "config.schema.json#/properties/unocss/properties/colors/properties/neutral") |
 
 ## accent
 
@@ -43,11 +43,15 @@ undefined#/properties/unocss/properties/colors
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-主色调.md "undefined#/properties/unocss/properties/colors/properties/accent")
+* defined in: [项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-主色调.md "config.schema.json#/properties/unocss/properties/colors/properties/accent")
 
 ### accent Type
 
 `object` ([主色调](config-properties-unocss-扩展-properties-自定义颜色-properties-主色调.md))
+
+### accent Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in 项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-主色调-propertynames.md "check type definition")
 
 ### accent Examples
 
@@ -70,11 +74,15 @@ undefined#/properties/unocss/properties/colors
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-中性色.md "undefined#/properties/unocss/properties/colors/properties/neutral")
+* defined in: [项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-中性色.md "config.schema.json#/properties/unocss/properties/colors/properties/neutral")
 
 ### neutral Type
 
 `object` ([中性色](config-properties-unocss-扩展-properties-自定义颜色-properties-中性色.md))
+
+### neutral Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in 项目配置](config-properties-unocss-扩展-properties-自定义颜色-properties-中性色-propertynames.md "check type definition")
 
 ### neutral Examples
 

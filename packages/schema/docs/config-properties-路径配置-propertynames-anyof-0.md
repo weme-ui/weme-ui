@@ -1,7 +1,7 @@
 # Untitled undefined type in 项目配置 Schema
 
 ```txt
-undefined#/properties/paths/propertyNames/anyOf/0
+config.schema.json#/properties/paths/propertyNames/anyOf/0
 ```
 
 

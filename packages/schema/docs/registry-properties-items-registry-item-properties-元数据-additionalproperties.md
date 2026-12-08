@@ -1,7 +1,7 @@
 # Untitled string in Registry 配置 Schema
 
 ```txt
-undefined#/properties/items/items/properties/meta/additionalProperties
+registry.schema.json#/properties/items/items/properties/meta/additionalProperties
 ```
 
 

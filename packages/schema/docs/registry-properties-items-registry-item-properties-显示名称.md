@@ -1,7 +1,7 @@
 # 显示名称 Schema
 
 ```txt
-undefined#/properties/items/items/properties/title
+registry.schema.json#/properties/items/items/properties/title
 ```
 
 用于界面与文档展示的友好名称；省略时回退为 name。

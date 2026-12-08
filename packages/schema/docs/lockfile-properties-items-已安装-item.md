@@ -1,7 +1,7 @@
 # 已安装 item Schema
 
 ```txt
-undefined#/properties/items/items
+lockfile.schema.json#/properties/items/items
 ```
 
 已安装进项目的 registry item。记录来源 registry 以及实际写入的文件。
@@ -32,15 +32,15 @@ undefined#/properties/items/items
 
 # items Properties
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                                                  |
-| :-------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------- |
-| [name](#name)         | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-名称.md "undefined#/properties/items/items/properties/name")           |
-| [type](#type)         | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-类型.md "undefined#/properties/items/items/properties/type")           |
-| [registry](#registry) | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-registry.md "undefined#/properties/items/items/properties/registry") |
-| [repo](#repo)         | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-仓库.md "undefined#/properties/items/items/properties/repo")           |
-| [branch](#branch)     | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-分支.md "undefined#/properties/items/items/properties/branch")         |
-| [prefix](#prefix)     | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-前缀.md "undefined#/properties/items/items/properties/prefix")         |
-| [files](#files)       | `array`  | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件.md "undefined#/properties/items/items/properties/files")          |
+| Property              | Type     | Required | Nullable       | Defined by                                                                                                                             |
+| :-------------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
+| [name](#name)         | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-名称.md "lockfile.schema.json#/properties/items/items/properties/name")           |
+| [type](#type)         | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-类型.md "lockfile.schema.json#/properties/items/items/properties/type")           |
+| [registry](#registry) | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-registry.md "lockfile.schema.json#/properties/items/items/properties/registry") |
+| [repo](#repo)         | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-仓库.md "lockfile.schema.json#/properties/items/items/properties/repo")           |
+| [branch](#branch)     | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-分支.md "lockfile.schema.json#/properties/items/items/properties/branch")         |
+| [prefix](#prefix)     | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-前缀.md "lockfile.schema.json#/properties/items/items/properties/prefix")         |
+| [files](#files)       | `array`  | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件.md "lockfile.schema.json#/properties/items/items/properties/files")          |
 
 ## name
 
@@ -54,7 +54,7 @@ undefined#/properties/items/items
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-名称.md "undefined#/properties/items/items/properties/name")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-名称.md "lockfile.schema.json#/properties/items/items/properties/name")
 
 ### name Type
 
@@ -82,7 +82,7 @@ undefined#/properties/items/items
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-类型.md "undefined#/properties/items/items/properties/type")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-类型.md "lockfile.schema.json#/properties/items/items/properties/type")
 
 ### type Type
 
@@ -128,7 +128,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-registry.md "undefined#/properties/items/items/properties/registry")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-registry.md "lockfile.schema.json#/properties/items/items/properties/registry")
 
 ### registry Type
 
@@ -164,7 +164,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-仓库.md "undefined#/properties/items/items/properties/repo")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-仓库.md "lockfile.schema.json#/properties/items/items/properties/repo")
 
 ### repo Type
 
@@ -192,7 +192,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-分支.md "undefined#/properties/items/items/properties/branch")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-分支.md "lockfile.schema.json#/properties/items/items/properties/branch")
 
 ### branch Type
 
@@ -220,7 +220,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-前缀.md "undefined#/properties/items/items/properties/prefix")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-前缀.md "lockfile.schema.json#/properties/items/items/properties/prefix")
 
 ### prefix Type
 
@@ -248,7 +248,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件.md "undefined#/properties/items/items/properties/files")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件.md "lockfile.schema.json#/properties/items/items/properties/files")
 
 ### files Type
 

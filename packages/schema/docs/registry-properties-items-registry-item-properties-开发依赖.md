@@ -1,7 +1,7 @@
 # 开发依赖 Schema
 
 ```txt
-undefined#/properties/items/items/properties/devDependencies
+registry.schema.json#/properties/items/items/properties/devDependencies
 ```
 
 仅用于开发或测试该 item 的 NPM 包，生产环境不需要。

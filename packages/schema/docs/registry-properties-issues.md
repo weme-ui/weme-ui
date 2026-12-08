@@ -1,7 +1,7 @@
 # Issues Schema
 
 ```txt
-undefined#/properties/issues
+registry.schema.json#/properties/issues
 ```
 
 用于反馈该 registry 问题的 issue 跟踪地址。

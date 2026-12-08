@@ -1,7 +1,7 @@
 # 项目配置 Schema
 
 ```txt
-undefined
+config.schema.json
 ```
 
 Weme UI 项目配置。声明安装路径、已注册的 registries，以及可选的 UnoCSS 主题扩展。
@@ -33,13 +33,13 @@ Weme UI 项目配置。声明安装路径、已注册的 registries，以及可�
 
 # 项目配置 Properties
 
-| Property                  | Type     | Required | Nullable       | Defined by                                                                 |
-| :------------------------ | :------- | :------- | :------------- | :------------------------------------------------------------------------- |
-| [$schema](#schema)        | `string` | Optional | cannot be null | [项目配置](config-properties-schema.md "undefined#/properties/$schema")        |
-| [paths](#paths)           | `object` | Optional | cannot be null | [项目配置](config-properties-路径配置.md "undefined#/properties/paths")            |
-| [registries](#registries) | `array`  | Required | cannot be null | [项目配置](config-properties-registries.md "undefined#/properties/registries") |
-| [theme](#theme)           | `object` | Optional | cannot be null | [项目配置](config-properties-主题配置.md "undefined#/properties/theme")            |
-| [unocss](#unocss)         | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展.md "undefined#/properties/unocss")      |
+| Property                  | Type     | Required | Nullable       | Defined by                                                                          |
+| :------------------------ | :------- | :------- | :------------- | :---------------------------------------------------------------------------------- |
+| [$schema](#schema)        | `string` | Optional | cannot be null | [项目配置](config-properties-schema.md "config.schema.json#/properties/$schema")        |
+| [paths](#paths)           | `object` | Optional | cannot be null | [项目配置](config-properties-路径配置.md "config.schema.json#/properties/paths")            |
+| [registries](#registries) | `array`  | Required | cannot be null | [项目配置](config-properties-registries.md "config.schema.json#/properties/registries") |
+| [theme](#theme)           | `object` | Optional | cannot be null | [项目配置](config-properties-主题配置.md "config.schema.json#/properties/theme")            |
+| [unocss](#unocss)         | `object` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展.md "config.schema.json#/properties/unocss")      |
 
 ## $schema
 
@@ -53,7 +53,7 @@ Weme UI 项目配置。声明安装路径、已注册的 registries，以及可�
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-schema.md "undefined#/properties/$schema")
+* defined in: [项目配置](config-properties-schema.md "config.schema.json#/properties/$schema")
 
 ### $schema Type
 
@@ -89,11 +89,15 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-路径配置.md "undefined#/properties/paths")
+* defined in: [项目配置](config-properties-路径配置.md "config.schema.json#/properties/paths")
 
 ### paths Type
 
 `object` ([路径配置](config-properties-路径配置.md))
+
+### paths Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled undefined type in 项目配置](config-properties-路径配置-propertynames.md "check type definition")
 
 ### paths Examples
 
@@ -116,7 +120,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-registries.md "undefined#/properties/registries")
+* defined in: [项目配置](config-properties-registries.md "config.schema.json#/properties/registries")
 
 ### registries Type
 
@@ -144,7 +148,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-主题配置.md "undefined#/properties/theme")
+* defined in: [项目配置](config-properties-主题配置.md "config.schema.json#/properties/theme")
 
 ### theme Type
 
@@ -177,7 +181,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-unocss-扩展.md "undefined#/properties/unocss")
+* defined in: [项目配置](config-properties-unocss-扩展.md "config.schema.json#/properties/unocss")
 
 ### unocss Type
 

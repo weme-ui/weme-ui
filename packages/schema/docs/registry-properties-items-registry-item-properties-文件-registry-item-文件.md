@@ -1,7 +1,7 @@
 # Registry item 文件 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files/items
+registry.schema.json#/properties/items/items/properties/files/items
 ```
 
 描述属于某个 registry item 的单个文件，包括源路径、可选安装目标、type 与 kind。
@@ -16,12 +16,12 @@ undefined#/properties/items/items/properties/files/items
 
 # items Properties
 
-| Property          | Type     | Required | Nullable       | Defined by                                                                                                                                                                            |
-| :---------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [type](#type)     | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-注册项类型.md "undefined#/properties/items/items/properties/files/items/properties/type")  |
-| [kind](#kind)     | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-文件种类.md "undefined#/properties/items/items/properties/files/items/properties/kind")   |
-| [path](#path)     | `string` | Required | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-源路径.md "undefined#/properties/items/items/properties/files/items/properties/path")    |
-| [target](#target) | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-目标路径.md "undefined#/properties/items/items/properties/files/items/properties/target") |
+| Property          | Type     | Required | Nullable       | Defined by                                                                                                                                                                                       |
+| :---------------- | :------- | :------- | :------------- | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [type](#type)     | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-注册项类型.md "registry.schema.json#/properties/items/items/properties/files/items/properties/type")  |
+| [kind](#kind)     | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-文件种类.md "registry.schema.json#/properties/items/items/properties/files/items/properties/kind")   |
+| [path](#path)     | `string` | Required | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-源路径.md "registry.schema.json#/properties/items/items/properties/files/items/properties/path")    |
+| [target](#target) | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-目标路径.md "registry.schema.json#/properties/items/items/properties/files/items/properties/target") |
 
 ## type
 
@@ -35,7 +35,7 @@ registry item 的分类。决定如何归类该 item，以及解析文件时使�
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-注册项类型.md "undefined#/properties/items/items/properties/files/items/properties/type")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-注册项类型.md "registry.schema.json#/properties/items/items/properties/files/items/properties/type")
 
 ### type Type
 
@@ -105,7 +105,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-文件种类.md "undefined#/properties/items/items/properties/files/items/properties/kind")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-文件种类.md "registry.schema.json#/properties/items/items/properties/files/items/properties/kind")
 
 ### kind Type
 
@@ -160,7 +160,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-源路径.md "undefined#/properties/items/items/properties/files/items/properties/path")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-源路径.md "registry.schema.json#/properties/items/items/properties/files/items/properties/path")
 
 ### path Type
 
@@ -192,7 +192,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-目标路径.md "undefined#/properties/items/items/properties/files/items/properties/target")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件-registry-item-文件-properties-目标路径.md "registry.schema.json#/properties/items/items/properties/files/items/properties/target")
 
 ### target Type
 

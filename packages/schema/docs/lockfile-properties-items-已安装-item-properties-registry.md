@@ -1,7 +1,7 @@
 # Registry Schema
 
 ```txt
-undefined#/properties/items/items/properties/registry
+lockfile.schema.json#/properties/items/items/properties/registry
 ```
 
 该已安装 item 来源的 registry，形式为 "owner/registry"。

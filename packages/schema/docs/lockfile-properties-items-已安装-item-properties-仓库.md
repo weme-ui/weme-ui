@@ -1,7 +1,7 @@
 # 仓库 Schema
 
 ```txt
-undefined#/properties/items/items/properties/repo
+lockfile.schema.json#/properties/items/items/properties/repo
 ```
 
 安装该 item 时解析所得的 registry 源仓库。

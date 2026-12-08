@@ -1,7 +1,7 @@
 # 注册项类型 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files/items/properties/type
+registry.schema.json#/properties/items/items/properties/files/items/properties/type
 ```
 
 registry item 的分类。决定如何归类该 item，以及解析文件时使用哪条默认安装路径。

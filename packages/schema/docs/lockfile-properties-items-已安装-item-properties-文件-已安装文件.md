@@ -1,7 +1,7 @@
 # 已安装文件 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files/items
+lockfile.schema.json#/properties/items/items/properties/files/items
 ```
 
 锁定文件中记录的单个文件：来自 registry 的源路径，以及写入项目的目标路径。
@@ -25,11 +25,11 @@ undefined#/properties/items/items/properties/files/items
 
 # items Properties
 
-| Property          | Type     | Required | Nullable       | Defined by                                                                                                                                                      |
-| :---------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [kind](#kind)     | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-文件种类.md "undefined#/properties/items/items/properties/files/items/properties/kind")  |
-| [source](#source) | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-源路径.md "undefined#/properties/items/items/properties/files/items/properties/source") |
-| [dest](#dest)     | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-目标路径.md "undefined#/properties/items/items/properties/files/items/properties/dest")  |
+| Property          | Type     | Required | Nullable       | Defined by                                                                                                                                                                 |
+| :---------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [kind](#kind)     | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-文件种类.md "lockfile.schema.json#/properties/items/items/properties/files/items/properties/kind")  |
+| [source](#source) | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-源路径.md "lockfile.schema.json#/properties/items/items/properties/files/items/properties/source") |
+| [dest](#dest)     | `string` | Required | cannot be null | [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-目标路径.md "lockfile.schema.json#/properties/items/items/properties/files/items/properties/dest")  |
 
 ## kind
 
@@ -43,7 +43,7 @@ undefined#/properties/items/items/properties/files/items
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-文件种类.md "undefined#/properties/items/items/properties/files/items/properties/kind")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-文件种类.md "lockfile.schema.json#/properties/items/items/properties/files/items/properties/kind")
 
 ### kind Type
 
@@ -98,7 +98,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-源路径.md "undefined#/properties/items/items/properties/files/items/properties/source")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-源路径.md "lockfile.schema.json#/properties/items/items/properties/files/items/properties/source")
 
 ### source Type
 
@@ -130,7 +130,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-目标路径.md "undefined#/properties/items/items/properties/files/items/properties/dest")
+* defined in: [项目锁定文件](lockfile-properties-items-已安装-item-properties-文件-已安装文件-properties-目标路径.md "lockfile.schema.json#/properties/items/items/properties/files/items/properties/dest")
 
 ### dest Type
 

@@ -1,7 +1,7 @@
 # Registry 依赖 Schema
 
 ```txt
-undefined#/properties/items/items/properties/registryDependencies
+registry.schema.json#/properties/items/items/properties/registryDependencies
 ```
 
 必须与该 item 一并安装的其他 registry item。按同一或已解析 registry 内的 item 名称引用。

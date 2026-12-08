@@ -1,7 +1,7 @@
 # 中性色 Schema
 
 ```txt
-undefined#/properties/theme/properties/neutralColors
+config.schema.json#/properties/theme/properties/neutralColors
 ```
 
 项目启用的中性色列表，用于构建主题变量。

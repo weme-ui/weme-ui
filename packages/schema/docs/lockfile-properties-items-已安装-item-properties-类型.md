@@ -1,7 +1,7 @@
 # 类型 Schema
 
 ```txt
-undefined#/properties/items/items/properties/type
+lockfile.schema.json#/properties/items/items/properties/type
 ```
 
 该已安装 item 的类型。

@@ -1,7 +1,7 @@
 # Registry Schema
 
 ```txt
-undefined#/properties/registries/items/properties/registry
+config.schema.json#/properties/registries/items/properties/registry
 ```
 
 向本项目注册的 registry，形式为 "owner/registry"。

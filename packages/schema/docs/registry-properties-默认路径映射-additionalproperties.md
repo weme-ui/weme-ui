@@ -1,7 +1,7 @@
 # Untitled string in Registry 配置 Schema
 
 ```txt
-undefined#/properties/defaultPaths/additionalProperties
+registry.schema.json#/properties/defaultPaths/additionalProperties
 ```
 
 

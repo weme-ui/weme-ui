@@ -1,7 +1,7 @@
 # 前缀 Schema
 
 ```txt
-undefined#/properties/items/items/properties/prefix
+lockfile.schema.json#/properties/items/items/properties/prefix
 ```
 
 安装该 item 时应用的前缀，用于在同一项目存在多个 registry 时隔离文件命名空间。

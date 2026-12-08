@@ -1,7 +1,7 @@
 # 主题色 Schema
 
 ```txt
-undefined#/properties/theme/properties/accentColors
+config.schema.json#/properties/theme/properties/accentColors
 ```
 
 项目启用的主题色列表，用于构建主题变量。

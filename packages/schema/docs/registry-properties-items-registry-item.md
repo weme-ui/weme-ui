@@ -1,7 +1,7 @@
 # Registry item Schema
 
 ```txt
-undefined#/properties/items/items
+registry.schema.json#/properties/items/items
 ```
 
 registry 中的一个可安装单元。描述标识、类型、文件、CSS 变量，以及 NPM 与 registry 级依赖。
@@ -39,19 +39,19 @@ registry 中的一个可安装单元。描述标识、类型、文件、CSS 变�
 
 # items Properties
 
-| Property                                      | Type     | Required | Nullable       | Defined by                                                                                                                                           |
-| :-------------------------------------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [name](#name)                                 | `string` | Required | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-名称.md "undefined#/properties/items/items/properties/name")                          |
-| [title](#title)                               | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-显示名称.md "undefined#/properties/items/items/properties/title")                       |
-| [description](#description)                   | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-描述.md "undefined#/properties/items/items/properties/description")                   |
-| [type](#type)                                 | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-类型.md "undefined#/properties/items/items/properties/type")                          |
-| [when](#when)                                 | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-安装时机.md "undefined#/properties/items/items/properties/when")                        |
-| [files](#files)                               | `array`  | Required | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件.md "undefined#/properties/items/items/properties/files")                         |
-| [cssVars](#cssvars)                           | `object` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-css-变量.md "undefined#/properties/items/items/properties/cssVars")                   |
-| [dependencies](#dependencies)                 | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-依赖.md "undefined#/properties/items/items/properties/dependencies")                  |
-| [devDependencies](#devdependencies)           | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-开发依赖.md "undefined#/properties/items/items/properties/devDependencies")             |
-| [registryDependencies](#registrydependencies) | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-registry-依赖.md "undefined#/properties/items/items/properties/registryDependencies") |
-| [meta](#meta)                                 | `object` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-元数据.md "undefined#/properties/items/items/properties/meta")                         |
+| Property                                      | Type     | Required | Nullable       | Defined by                                                                                                                                                      |
+| :-------------------------------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [name](#name)                                 | `string` | Required | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-名称.md "registry.schema.json#/properties/items/items/properties/name")                          |
+| [title](#title)                               | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-显示名称.md "registry.schema.json#/properties/items/items/properties/title")                       |
+| [description](#description)                   | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-描述.md "registry.schema.json#/properties/items/items/properties/description")                   |
+| [type](#type)                                 | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-类型.md "registry.schema.json#/properties/items/items/properties/type")                          |
+| [when](#when)                                 | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-安装时机.md "registry.schema.json#/properties/items/items/properties/when")                        |
+| [files](#files)                               | `array`  | Required | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-文件.md "registry.schema.json#/properties/items/items/properties/files")                         |
+| [cssVars](#cssvars)                           | `object` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-css-变量.md "registry.schema.json#/properties/items/items/properties/cssVars")                   |
+| [dependencies](#dependencies)                 | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-依赖.md "registry.schema.json#/properties/items/items/properties/dependencies")                  |
+| [devDependencies](#devdependencies)           | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-开发依赖.md "registry.schema.json#/properties/items/items/properties/devDependencies")             |
+| [registryDependencies](#registrydependencies) | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-registry-依赖.md "registry.schema.json#/properties/items/items/properties/registryDependencies") |
+| [meta](#meta)                                 | `object` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-元数据.md "registry.schema.json#/properties/items/items/properties/meta")                         |
 
 ## name
 
@@ -65,7 +65,7 @@ registry item 在所属 registry 内的唯一标识，必须为小写。
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-名称.md "undefined#/properties/items/items/properties/name")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-名称.md "registry.schema.json#/properties/items/items/properties/name")
 
 ### name Type
 
@@ -97,7 +97,7 @@ registry item 在所属 registry 内的唯一标识，必须为小写。
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-显示名称.md "undefined#/properties/items/items/properties/title")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-显示名称.md "registry.schema.json#/properties/items/items/properties/title")
 
 ### title Type
 
@@ -129,7 +129,7 @@ registry item 在所属 registry 内的唯一标识，必须为小写。
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-描述.md "undefined#/properties/items/items/properties/description")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-描述.md "registry.schema.json#/properties/items/items/properties/description")
 
 ### description Type
 
@@ -157,7 +157,7 @@ registry item 在所属 registry 内的唯一标识，必须为小写。
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-类型.md "undefined#/properties/items/items/properties/type")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-类型.md "registry.schema.json#/properties/items/items/properties/type")
 
 ### type Type
 
@@ -227,7 +227,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-安装时机.md "undefined#/properties/items/items/properties/when")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-安装时机.md "registry.schema.json#/properties/items/items/properties/when")
 
 ### when Type
 
@@ -272,7 +272,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件.md "undefined#/properties/items/items/properties/files")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-文件.md "registry.schema.json#/properties/items/items/properties/files")
 
 ### files Type
 
@@ -298,11 +298,15 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-css-变量.md "undefined#/properties/items/items/properties/cssVars")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-css-变量.md "registry.schema.json#/properties/items/items/properties/cssVars")
 
 ### cssVars Type
 
 `object` ([CSS 变量](registry-properties-items-registry-item-properties-css-变量.md))
+
+### cssVars Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in Registry 配置](registry-properties-items-registry-item-properties-css-变量-propertynames.md "check type definition")
 
 ### cssVars Examples
 
@@ -326,7 +330,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-依赖.md "undefined#/properties/items/items/properties/dependencies")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-依赖.md "registry.schema.json#/properties/items/items/properties/dependencies")
 
 ### dependencies Type
 
@@ -354,7 +358,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-开发依赖.md "undefined#/properties/items/items/properties/devDependencies")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-开发依赖.md "registry.schema.json#/properties/items/items/properties/devDependencies")
 
 ### devDependencies Type
 
@@ -382,7 +386,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-registry-依赖.md "undefined#/properties/items/items/properties/registryDependencies")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-registry-依赖.md "registry.schema.json#/properties/items/items/properties/registryDependencies")
 
 ### registryDependencies Type
 
@@ -410,11 +414,15 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-元数据.md "undefined#/properties/items/items/properties/meta")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-元数据.md "registry.schema.json#/properties/items/items/properties/meta")
 
 ### meta Type
 
 `object` ([元数据](registry-properties-items-registry-item-properties-元数据.md))
+
+### meta Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in Registry 配置](registry-properties-items-registry-item-properties-元数据-propertynames.md "check type definition")
 
 ### meta Examples
 

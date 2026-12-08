@@ -1,7 +1,7 @@
 # 前缀 Schema
 
 ```txt
-undefined#/properties/registries/items/properties/prefix
+config.schema.json#/properties/registries/items/properties/prefix
 ```
 
 可选的安装前缀，用于为该 registry 的 items 做命名空间隔离，避免同一项目注册多个 registry 时发生冲突。

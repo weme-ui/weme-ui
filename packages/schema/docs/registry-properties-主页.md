@@ -1,7 +1,7 @@
 # 主页 Schema
 
 ```txt
-undefined#/properties/homepage
+registry.schema.json#/properties/homepage
 ```
 
 该 registry 所属项目的主页 URL。

@@ -1,7 +1,7 @@
 # 描述 Schema
 
 ```txt
-undefined#/properties/description
+registry.schema.json#/properties/description
 ```
 
 对该 registry 内容与用途的简短说明。

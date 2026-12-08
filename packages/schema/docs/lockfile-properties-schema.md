@@ -1,7 +1,7 @@
 # Schema Schema
 
 ```txt
-undefined#/properties/$schema
+lockfile.schema.json#/properties/$schema
 ```
 
 用于校验该项目锁定文件的 JSON Schema URL。编辑器与工具链据此提供补全与校验。

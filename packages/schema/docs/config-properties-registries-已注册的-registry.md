@@ -1,7 +1,7 @@
 # 已注册的 Registry Schema
 
 ```txt
-undefined#/properties/registries/items
+config.schema.json#/properties/registries/items
 ```
 
 已向项目注册的 registry。指明使用哪个 registry，以及可选的拉取来源与安装前缀。
@@ -27,13 +27,13 @@ undefined#/properties/registries/items
 
 # items Properties
 
-| Property              | Type      | Required | Nullable       | Defined by                                                                                                                             |
-| :-------------------- | :-------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------- |
-| [registry](#registry) | `string`  | Required | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-registry.md "undefined#/properties/registries/items/properties/registry") |
-| [repo](#repo)         | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-仓库.md "undefined#/properties/registries/items/properties/repo")           |
-| [branch](#branch)     | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-分支.md "undefined#/properties/registries/items/properties/branch")         |
-| [prefix](#prefix)     | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-前缀.md "undefined#/properties/registries/items/properties/prefix")         |
-| [default](#default)   | `boolean` | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-默认.md "undefined#/properties/registries/items/properties/default")        |
+| Property              | Type      | Required | Nullable       | Defined by                                                                                                                                      |
+| :-------------------- | :-------- | :------- | :------------- | :---------------------------------------------------------------------------------------------------------------------------------------------- |
+| [registry](#registry) | `string`  | Required | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-registry.md "config.schema.json#/properties/registries/items/properties/registry") |
+| [repo](#repo)         | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-仓库.md "config.schema.json#/properties/registries/items/properties/repo")           |
+| [branch](#branch)     | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-分支.md "config.schema.json#/properties/registries/items/properties/branch")         |
+| [prefix](#prefix)     | `string`  | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-前缀.md "config.schema.json#/properties/registries/items/properties/prefix")         |
+| [default](#default)   | `boolean` | Optional | cannot be null | [项目配置](config-properties-registries-已注册的-registry-properties-默认.md "config.schema.json#/properties/registries/items/properties/default")        |
 
 ## registry
 
@@ -47,7 +47,7 @@ undefined#/properties/registries/items
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-registry.md "undefined#/properties/registries/items/properties/registry")
+* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-registry.md "config.schema.json#/properties/registries/items/properties/registry")
 
 ### registry Type
 
@@ -83,7 +83,7 @@ undefined#/properties/registries/items
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-仓库.md "undefined#/properties/registries/items/properties/repo")
+* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-仓库.md "config.schema.json#/properties/registries/items/properties/repo")
 
 ### repo Type
 
@@ -115,7 +115,7 @@ undefined#/properties/registries/items
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-分支.md "undefined#/properties/registries/items/properties/branch")
+* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-分支.md "config.schema.json#/properties/registries/items/properties/branch")
 
 ### branch Type
 
@@ -143,7 +143,7 @@ undefined#/properties/registries/items
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-前缀.md "undefined#/properties/registries/items/properties/prefix")
+* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-前缀.md "config.schema.json#/properties/registries/items/properties/prefix")
 
 ### prefix Type
 
@@ -171,7 +171,7 @@ undefined#/properties/registries/items
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-默认.md "undefined#/properties/registries/items/properties/default")
+* defined in: [项目配置](config-properties-registries-已注册的-registry-properties-默认.md "config.schema.json#/properties/registries/items/properties/default")
 
 ### default Type
 

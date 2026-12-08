@@ -1,7 +1,7 @@
 # 元数据 Schema
 
 ```txt
-undefined#/properties/items/items/properties/meta
+registry.schema.json#/properties/items/items/properties/meta
 ```
 
 供工具链与文档使用的任意键值元数据。文档展示字段使用 "docs.\*" 命名空间，例如 "docs.category" 与 "docs.categoryLabel"。
@@ -14,6 +14,10 @@ undefined#/properties/items/items/properties/meta
 
 `object` ([元数据](registry-properties-items-registry-item-properties-元数据.md))
 
+## meta Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in Registry 配置](registry-properties-items-registry-item-properties-元数据-propertynames.md "check type definition")
+
 ## meta Examples
 
 ```json
@@ -25,9 +29,9 @@ undefined#/properties/items/items/properties/meta
 
 # meta Properties
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                                                                                             |
-| :-------------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Additional Properties | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-元数据-additionalproperties.md "undefined#/properties/items/items/properties/meta/additionalProperties") |
+| Property              | Type     | Required | Nullable       | Defined by                                                                                                                                                                        |
+| :-------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Additional Properties | `string` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-元数据-additionalproperties.md "registry.schema.json#/properties/items/items/properties/meta/additionalProperties") |
 
 ## Additional Properties
 
@@ -41,7 +45,7 @@ Additional properties are allowed, as long as they follow this schema:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-元数据-additionalproperties.md "undefined#/properties/items/items/properties/meta/additionalProperties")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-元数据-additionalproperties.md "registry.schema.json#/properties/items/items/properties/meta/additionalProperties")
 
 ### additionalProperties Type
 

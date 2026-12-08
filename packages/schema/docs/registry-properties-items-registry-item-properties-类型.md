@@ -1,7 +1,7 @@
 # 类型 Schema
 
 ```txt
-undefined#/properties/items/items/properties/type
+registry.schema.json#/properties/items/items/properties/type
 ```
 
 该 registry item 的分类。省略时默认为 "component"。用于归类，并选择对应的默认安装路径。

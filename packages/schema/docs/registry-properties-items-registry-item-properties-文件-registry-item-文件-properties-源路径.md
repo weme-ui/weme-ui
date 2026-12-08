@@ -1,7 +1,7 @@
 # 源路径 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files/items/properties/path
+registry.schema.json#/properties/items/items/properties/files/items/properties/path
 ```
 
 文件在 registry 包内的路径，相对于 registry 根目录。

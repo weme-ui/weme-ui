@@ -1,7 +1,7 @@
 # Registry 配置 Schema
 
 ```txt
-undefined
+registry.schema.json
 ```
 
 Weme UI registry 的配置。声明标识、访问权限、默认安装路径，以及对外暴露的 items。
@@ -39,22 +39,22 @@ Weme UI registry 的配置。声明标识、访问权限、默认安装路径，
 
 # Registry 配置 Properties
 
-| Property                            | Type     | Required | Nullable       | Defined by                                                                         |
-| :---------------------------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------- |
-| [$schema](#schema)                  | `string` | Optional | cannot be null | [Registry 配置](registry-properties-schema.md "undefined#/properties/$schema")       |
-| [name](#name)                       | `string` | Required | cannot be null | [Registry 配置](registry-properties-registry-名称.md "undefined#/properties/name")     |
-| [description](#description)         | `string` | Optional | cannot be null | [Registry 配置](registry-properties-描述.md "undefined#/properties/description")       |
-| [version](#version)                 | `string` | Optional | cannot be null | [Registry 配置](registry-properties-版本.md "undefined#/properties/version")           |
-| [homepage](#homepage)               | `string` | Optional | cannot be null | [Registry 配置](registry-properties-主页.md "undefined#/properties/homepage")          |
-| [repository](#repository)           | `string` | Optional | cannot be null | [Registry 配置](registry-properties-仓库.md "undefined#/properties/repository")        |
-| [issues](#issues)                   | `string` | Optional | cannot be null | [Registry 配置](registry-properties-issues.md "undefined#/properties/issues")        |
-| [contributors](#contributors)       | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-贡献者.md "undefined#/properties/contributors")     |
-| [access](#access)                   | `string` | Optional | cannot be null | [Registry 配置](registry-properties-访问权限.md "undefined#/properties/access")          |
-| [dependencies](#dependencies)       | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-依赖.md "undefined#/properties/dependencies")      |
-| [devDependencies](#devdependencies) | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-开发依赖.md "undefined#/properties/devDependencies") |
-| [items](#items)                     | `array`  | Required | cannot be null | [Registry 配置](registry-properties-items.md "undefined#/properties/items")          |
-| [exclude](#exclude)                 | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-排除.md "undefined#/properties/exclude")           |
-| [defaultPaths](#defaultpaths)       | `object` | Optional | cannot be null | [Registry 配置](registry-properties-默认路径映射.md "undefined#/properties/defaultPaths")  |
+| Property                            | Type     | Required | Nullable       | Defined by                                                                                    |
+| :---------------------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------- |
+| [$schema](#schema)                  | `string` | Optional | cannot be null | [Registry 配置](registry-properties-schema.md "registry.schema.json#/properties/$schema")       |
+| [name](#name)                       | `string` | Required | cannot be null | [Registry 配置](registry-properties-registry-名称.md "registry.schema.json#/properties/name")     |
+| [description](#description)         | `string` | Optional | cannot be null | [Registry 配置](registry-properties-描述.md "registry.schema.json#/properties/description")       |
+| [version](#version)                 | `string` | Optional | cannot be null | [Registry 配置](registry-properties-版本.md "registry.schema.json#/properties/version")           |
+| [homepage](#homepage)               | `string` | Optional | cannot be null | [Registry 配置](registry-properties-主页.md "registry.schema.json#/properties/homepage")          |
+| [repository](#repository)           | `string` | Optional | cannot be null | [Registry 配置](registry-properties-仓库.md "registry.schema.json#/properties/repository")        |
+| [issues](#issues)                   | `string` | Optional | cannot be null | [Registry 配置](registry-properties-issues.md "registry.schema.json#/properties/issues")        |
+| [contributors](#contributors)       | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-贡献者.md "registry.schema.json#/properties/contributors")     |
+| [access](#access)                   | `string` | Optional | cannot be null | [Registry 配置](registry-properties-访问权限.md "registry.schema.json#/properties/access")          |
+| [dependencies](#dependencies)       | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-依赖.md "registry.schema.json#/properties/dependencies")      |
+| [devDependencies](#devdependencies) | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-开发依赖.md "registry.schema.json#/properties/devDependencies") |
+| [items](#items)                     | `array`  | Required | cannot be null | [Registry 配置](registry-properties-items.md "registry.schema.json#/properties/items")          |
+| [exclude](#exclude)                 | `array`  | Optional | cannot be null | [Registry 配置](registry-properties-排除.md "registry.schema.json#/properties/exclude")           |
+| [defaultPaths](#defaultpaths)       | `object` | Optional | cannot be null | [Registry 配置](registry-properties-默认路径映射.md "registry.schema.json#/properties/defaultPaths")  |
 
 ## $schema
 
@@ -68,7 +68,7 @@ Weme UI registry 的配置。声明标识、访问权限、默认安装路径，
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-schema.md "undefined#/properties/$schema")
+* defined in: [Registry 配置](registry-properties-schema.md "registry.schema.json#/properties/$schema")
 
 ### $schema Type
 
@@ -104,7 +104,7 @@ registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-registry-名称.md "undefined#/properties/name")
+* defined in: [Registry 配置](registry-properties-registry-名称.md "registry.schema.json#/properties/name")
 
 ### name Type
 
@@ -144,7 +144,7 @@ registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-描述.md "undefined#/properties/description")
+* defined in: [Registry 配置](registry-properties-描述.md "registry.schema.json#/properties/description")
 
 ### description Type
 
@@ -172,7 +172,7 @@ registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-版本.md "undefined#/properties/version")
+* defined in: [Registry 配置](registry-properties-版本.md "registry.schema.json#/properties/version")
 
 ### version Type
 
@@ -204,7 +204,7 @@ registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-主页.md "undefined#/properties/homepage")
+* defined in: [Registry 配置](registry-properties-主页.md "registry.schema.json#/properties/homepage")
 
 ### homepage Type
 
@@ -232,7 +232,7 @@ registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-仓库.md "undefined#/properties/repository")
+* defined in: [Registry 配置](registry-properties-仓库.md "registry.schema.json#/properties/repository")
 
 ### repository Type
 
@@ -260,7 +260,7 @@ registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-issues.md "undefined#/properties/issues")
+* defined in: [Registry 配置](registry-properties-issues.md "registry.schema.json#/properties/issues")
 
 ### issues Type
 
@@ -288,7 +288,7 @@ registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-贡献者.md "undefined#/properties/contributors")
+* defined in: [Registry 配置](registry-properties-贡献者.md "registry.schema.json#/properties/contributors")
 
 ### contributors Type
 
@@ -312,7 +312,7 @@ registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-访问权限.md "undefined#/properties/access")
+* defined in: [Registry 配置](registry-properties-访问权限.md "registry.schema.json#/properties/access")
 
 ### access Type
 
@@ -357,7 +357,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-依赖.md "undefined#/properties/dependencies")
+* defined in: [Registry 配置](registry-properties-依赖.md "registry.schema.json#/properties/dependencies")
 
 ### dependencies Type
 
@@ -385,7 +385,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-开发依赖.md "undefined#/properties/devDependencies")
+* defined in: [Registry 配置](registry-properties-开发依赖.md "registry.schema.json#/properties/devDependencies")
 
 ### devDependencies Type
 
@@ -413,7 +413,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items.md "undefined#/properties/items")
+* defined in: [Registry 配置](registry-properties-items.md "registry.schema.json#/properties/items")
 
 ### items Type
 
@@ -441,7 +441,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-排除.md "undefined#/properties/exclude")
+* defined in: [Registry 配置](registry-properties-排除.md "registry.schema.json#/properties/exclude")
 
 ### exclude Type
 
@@ -469,11 +469,15 @@ The default value is:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-默认路径映射.md "undefined#/properties/defaultPaths")
+* defined in: [Registry 配置](registry-properties-默认路径映射.md "registry.schema.json#/properties/defaultPaths")
 
 ### defaultPaths Type
 
 `object` ([默认路径映射](registry-properties-默认路径映射.md))
+
+### defaultPaths Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled undefined type in Registry 配置](registry-properties-默认路径映射-propertynames.md "check type definition")
 
 ### defaultPaths Examples
 

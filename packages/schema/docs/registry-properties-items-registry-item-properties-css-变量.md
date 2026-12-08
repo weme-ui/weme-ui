@@ -1,7 +1,7 @@
 # CSS 变量 Schema
 
 ```txt
-undefined#/properties/items/items/properties/cssVars
+registry.schema.json#/properties/items/items/properties/cssVars
 ```
 
 安装该 item 时注入的 CSS 自定义属性。取值会合并进 UnoCSS preset options，嵌套结构为 theme-key → variable-name → value。
@@ -13,6 +13,10 @@ undefined#/properties/items/items/properties/cssVars
 ## cssVars Type
 
 `object` ([CSS 变量](registry-properties-items-registry-item-properties-css-变量.md))
+
+## cssVars Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in Registry 配置](registry-properties-items-registry-item-properties-css-变量-propertynames.md "check type definition")
 
 ## cssVars Examples
 
@@ -26,9 +30,9 @@ undefined#/properties/items/items/properties/cssVars
 
 # cssVars Properties
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                                                                                                   |
-| :-------------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Additional Properties | `object` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-css-变量-additionalproperties.md "undefined#/properties/items/items/properties/cssVars/additionalProperties") |
+| Property              | Type     | Required | Nullable       | Defined by                                                                                                                                                                              |
+| :-------------------- | :------- | :------- | :------------- | :-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Additional Properties | `object` | Optional | cannot be null | [Registry 配置](registry-properties-items-registry-item-properties-css-变量-additionalproperties.md "registry.schema.json#/properties/items/items/properties/cssVars/additionalProperties") |
 
 ## Additional Properties
 
@@ -42,8 +46,12 @@ Additional properties are allowed, as long as they follow this schema:
 
 * cannot be null
 
-* defined in: [Registry 配置](registry-properties-items-registry-item-properties-css-变量-additionalproperties.md "undefined#/properties/items/items/properties/cssVars/additionalProperties")
+* defined in: [Registry 配置](registry-properties-items-registry-item-properties-css-变量-additionalproperties.md "registry.schema.json#/properties/items/items/properties/cssVars/additionalProperties")
 
 ### additionalProperties Type
 
 `object` ([Details](registry-properties-items-registry-item-properties-css-变量-additionalproperties.md))
+
+### additionalProperties Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in Registry 配置](registry-properties-items-registry-item-properties-css-变量-additionalproperties-propertynames.md "check type definition")

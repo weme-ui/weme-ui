@@ -1,7 +1,7 @@
 # 名称 Schema
 
 ```txt
-undefined#/properties/items/items/properties/name
+lockfile.schema.json#/properties/items/items/properties/name
 ```
 
 该已安装 item 的名称。

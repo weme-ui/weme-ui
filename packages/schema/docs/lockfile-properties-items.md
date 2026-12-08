@@ -1,7 +1,7 @@
 # Items Schema
 
 ```txt
-undefined#/properties/items
+lockfile.schema.json#/properties/items
 ```
 
 当前已安装进项目的 registry items。用于在更新时追踪来源与已安装文件位置。

@@ -1,7 +1,7 @@
 # Items Schema
 
 ```txt
-undefined#/properties/items
+registry.schema.json#/properties/items
 ```
 
 该 registry 发布的 item 目录。每个 item 描述一个可安装单元，例如 component、block 或工具。

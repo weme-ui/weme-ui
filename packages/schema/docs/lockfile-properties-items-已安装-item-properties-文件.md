@@ -1,7 +1,7 @@
 # 文件 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files
+lockfile.schema.json#/properties/items/items/properties/files
 ```
 
 为该 item 写入项目的文件列表，每项含 registry 源路径与项目目标路径。

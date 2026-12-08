@@ -1,7 +1,7 @@
 # 版本 Schema
 
 ```txt
-undefined#/properties/version
+registry.schema.json#/properties/version
 ```
 
 该 registry 的版本。建议使用兼容 semver 的字符串，便于消费方判断升级。

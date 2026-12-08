@@ -1,7 +1,7 @@
 # 仓库 Schema
 
 ```txt
-undefined#/properties/registries/items/properties/repo
+config.schema.json#/properties/registries/items/properties/repo
 ```
 
 托管该 registry 的源仓库。当 registry 本地尚不可用时，用于解析并拉取内容。

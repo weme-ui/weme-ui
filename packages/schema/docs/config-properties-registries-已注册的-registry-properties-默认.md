@@ -1,7 +1,7 @@
 # 默认 Schema
 
 ```txt
-undefined#/properties/registries/items/properties/default
+config.schema.json#/properties/registries/items/properties/default
 ```
 
 是否将该 registry 设置为默认 registry。

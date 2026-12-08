@@ -1,7 +1,7 @@
 # 文件 Schema
 
 ```txt
-undefined#/properties/items/items/properties/files
+registry.schema.json#/properties/items/items/properties/files
 ```
 
 构成该 registry item 的文件列表。至少应列出主要源文件。

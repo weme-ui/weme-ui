@@ -1,7 +1,7 @@
 # Untitled object in 项目配置 Schema
 
 ```txt
-undefined#/properties/unocss/properties/cssVars/additionalProperties
+config.schema.json#/properties/unocss/properties/cssVars/additionalProperties
 ```
 
 
@@ -14,11 +14,15 @@ undefined#/properties/unocss/properties/cssVars/additionalProperties
 
 `object` ([Details](config-properties-unocss-扩展-properties-css-变量-additionalproperties.md))
 
+## additionalProperties Constraints
+
+**property names**: the names of all properties of this object must validate against the schema: [Untitled string in 项目配置](config-properties-unocss-扩展-properties-css-变量-additionalproperties-propertynames.md "check type definition")
+
 # additionalProperties Properties
 
-| Property              | Type     | Required | Nullable       | Defined by                                                                                                                                                                                     |
-| :-------------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Additional Properties | `string` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-css-变量-additionalproperties-additionalproperties.md "undefined#/properties/unocss/properties/cssVars/additionalProperties/additionalProperties") |
+| Property              | Type     | Required | Nullable       | Defined by                                                                                                                                                                                              |
+| :-------------------- | :------- | :------- | :------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| Additional Properties | `string` | Optional | cannot be null | [项目配置](config-properties-unocss-扩展-properties-css-变量-additionalproperties-additionalproperties.md "config.schema.json#/properties/unocss/properties/cssVars/additionalProperties/additionalProperties") |
 
 ## Additional Properties
 
@@ -32,7 +36,7 @@ Additional properties are allowed, as long as they follow this schema:
 
 * cannot be null
 
-* defined in: [项目配置](config-properties-unocss-扩展-properties-css-变量-additionalproperties-additionalproperties.md "undefined#/properties/unocss/properties/cssVars/additionalProperties/additionalProperties")
+* defined in: [项目配置](config-properties-unocss-扩展-properties-css-变量-additionalproperties-additionalproperties.md "config.schema.json#/properties/unocss/properties/cssVars/additionalProperties/additionalProperties")
 
 ### additionalProperties Type
 

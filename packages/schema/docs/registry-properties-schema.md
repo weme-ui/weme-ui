@@ -1,7 +1,7 @@
 # Schema Schema
 
 ```txt
-undefined#/properties/$schema
+registry.schema.json#/properties/$schema
 ```
 
 用于校验该 registry 配置的 JSON Schema URL。编辑器与工具链据此提供补全与校验。

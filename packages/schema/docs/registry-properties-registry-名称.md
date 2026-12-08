@@ -1,7 +1,7 @@
 # Registry 名称 Schema
 
 ```txt
-undefined#/properties/name
+registry.schema.json#/properties/name
 ```
 
 registry 的唯一名称，形式为 "owner/registry"。用于在生态中标识并解析该 registry。

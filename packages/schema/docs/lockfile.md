@@ -1,7 +1,7 @@
 # 项目锁定文件 Schema
 
 ```txt
-undefined
+lockfile.schema.json
 ```
 
 记录已安装进 Weme UI 项目的 registry items，包括来源 registry 以及磁盘上写入的具体文件。
@@ -36,10 +36,10 @@ undefined
 
 # 项目锁定文件 Properties
 
-| Property           | Type     | Required | Nullable       | Defined by                                                              |
-| :----------------- | :------- | :------- | :------------- | :---------------------------------------------------------------------- |
-| [$schema](#schema) | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-schema.md "undefined#/properties/$schema") |
-| [items](#items)    | `array`  | Required | cannot be null | [项目锁定文件](lockfile-properties-items.md "undefined#/properties/items")    |
+| Property           | Type     | Required | Nullable       | Defined by                                                                         |
+| :----------------- | :------- | :------- | :------------- | :--------------------------------------------------------------------------------- |
+| [$schema](#schema) | `string` | Optional | cannot be null | [项目锁定文件](lockfile-properties-schema.md "lockfile.schema.json#/properties/$schema") |
+| [items](#items)    | `array`  | Required | cannot be null | [项目锁定文件](lockfile-properties-items.md "lockfile.schema.json#/properties/items")    |
 
 ## $schema
 
@@ -53,7 +53,7 @@ undefined
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-schema.md "undefined#/properties/$schema")
+* defined in: [项目锁定文件](lockfile-properties-schema.md "lockfile.schema.json#/properties/$schema")
 
 ### $schema Type
 
@@ -89,7 +89,7 @@ The default value is:
 
 * cannot be null
 
-* defined in: [项目锁定文件](lockfile-properties-items.md "undefined#/properties/items")
+* defined in: [项目锁定文件](lockfile-properties-items.md "lockfile.schema.json#/properties/items")
 
 ### items Type
 

@@ -1,7 +1,7 @@
 # Untitled string in 项目配置 Schema
 
 ```txt
-undefined#/properties/paths/additionalProperties
+config.schema.json#/properties/paths/additionalProperties
 ```
 
 

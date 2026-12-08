@@ -1,7 +1,7 @@
 # 分支 Schema
 
 ```txt
-undefined#/properties/registries/items/properties/branch
+config.schema.json#/properties/registries/items/properties/branch
 ```
 
 要拉取的仓库分支。

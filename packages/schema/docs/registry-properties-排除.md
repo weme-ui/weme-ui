@@ -1,7 +1,7 @@
 # 排除 Schema
 
 ```txt
-undefined#/properties/exclude
+registry.schema.json#/properties/exclude
 ```
 
 在解析或安装时忽略的 registry item 名称列表。适合临时隐藏未完成或已弃用的 item。

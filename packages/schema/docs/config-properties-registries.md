@@ -1,7 +1,7 @@
 # Registries Schema
 
 ```txt
-undefined#/properties/registries
+config.schema.json#/properties/registries
 ```
 
 已向本项目注册的 registries。每项选择一个 registry，并可指定仓库来源与安装前缀。

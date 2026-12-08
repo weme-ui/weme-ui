@@ -2,6 +2,19 @@
 
 6.0.0 起与仓库其余公开包使用同一个版本。新的变更记录见仓库根目录 [CHANGELOG.md](../../CHANGELOG.md)，并同步到本文件顶部。
 
+## v6.3.3
+
+[compare changes](https://github.com/weme-ui/weme-ui/compare/v6.3.2...v6.3.3)
+
+### 🩹 Fixes
+
+- **schema:** Update colors schema to make 'colors' field optional and improve metadata structure ([0c4c32f5](https://github.com/weme-ui/weme-ui/commit/0c4c32f5))
+- **cli:** Correct item handling logic in add command to ensure new items are added properly ([2dcd6ca7](https://github.com/weme-ui/weme-ui/commit/2dcd6ca7))
+
+### ❤️ Contributors
+
+- Yubai ([@xiaoshop](https://github.com/xiaoshop))
+
 ## v6.3.2
 
 [compare changes](https://github.com/weme-ui/weme-ui/compare/v6.3.1...v6.3.2)

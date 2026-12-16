@@ -60,7 +60,7 @@
     "prepack": "bun ../../scripts/materialize-catalog.ts"
   },
   "dependencies": {
-    "@inquirer/prompts": "^9.0.0",
+    "@inquirer/prompts": "^10.0.0",
     "@weme-ui/schema": "workspace:*",
     "citty": "^0.2.2",
     "defu": "^6.1.7",

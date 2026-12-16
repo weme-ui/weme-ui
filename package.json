@@ -71,9 +71,9 @@
       "oxfmt": "^0.78.0",
       "oxlint": "^1.93.0",
       "simple-git-hooks": "^2.13.1",
-      "tsdown": "^0.23.7",
+      "tsdown": "^0.23.10",
       "tsrs": "^0.25.0-ts7.1.0-beta",
-      "turbo": "^2.11.14"
+      "turbo": "^2.11.15"
     },
     "dev": {
       "@testing-library/vue": "^8.1.0",

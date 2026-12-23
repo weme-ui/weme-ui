@@ -31,7 +31,7 @@ export default defineCommand({
     kinds: {
       type: 'string',
       description: 'The kinds of items to add. Available values: file, doc, example, test',
-      default: 'file,doc',
+      default: 'file',
     },
     registry: {
       type: 'boolean',

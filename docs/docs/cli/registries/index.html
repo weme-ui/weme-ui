@@ -1,0 +1,153 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>注册表 — Weme UI</title><meta name="description" content="注册表"><link rel="icon" type="image/svg+xml" href="/weme-ui/weme.svg"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/weme-ui/_astro/LandingLayout.i3MzM1_m.css"></head><body><header class="site-nav"><a class="brand" href="/weme-ui/">WEME<span class="dot">.</span></a><nav class="nav-links" aria-label="页面"><a href="/weme-ui/docs/cli/" aria-current="page">CLI</a><details class="nav-dropdown"><summary>Registry</summary><div class="nav-dropdown-menu"><a href="https://github.com/weme-ui/mini" target="_blank" rel="noreferrer">mini</a><a href="https://github.com/weme-ui/slim" target="_blank" rel="noreferrer">slim</a></div></details><a href="/weme-ui/docs/unocss-preset/">Preset</a><a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a></nav></header><div class="docs-shell"><nav class="docs-nav" aria-label="CLI 文档"><div class="docs-group"><p>入门</p><ul><li><a href="/weme-ui/docs/cli/">概览</a></li><li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li></ul></div><div class="docs-group"><p>命令</p><ul><li><a href="/weme-ui/docs/cli/init/">init</a></li><li><a href="/weme-ui/docs/cli/add/">add</a></li><li><a href="/weme-ui/docs/cli/update/">update</a></li></ul></div><div class="docs-group"><p>项目与注册表</p><ul><li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li><li><a href="/weme-ui/docs/cli/registries/" aria-current="page">注册表</a></li></ul></div></nav><article class="prose"><h1 id="注册表">注册表</h1>
+<p>CLI 把 registry 看成 GitHub 上的 <code>owner/repo</code>。仓库默认分支是 <code>main</code>，根目录需要有 <code>registry.json</code>。消费侧用 <code>init</code>、<code>add</code>、<code>update</code> 读取远程 registry；作者侧用 <code>registry sync</code> 根据本地目录补全新的 <code>registry.json</code> 条目。</p>
+<h2 id="使用场景">使用场景</h2>
+<ul>
+<li>安装默认 <code>weme-ui/slim</code> 之外的 registry。</li>
+<li>指定分支或 GitHub URL。</li>
+<li>维护自己的 registry 仓库，把新组件扫进 <code>registry.json</code>。</li>
+</ul>
+<h2 id="registry-是什么">registry 是什么</h2>
+<p>registry 是一份可被 CLI 读取的组件源码目录。它用 GitHub 仓库承载，名字写成 <code>owner/repo</code>。CLI 根据这个名字去读仓库根目录的 <code>registry.json</code>，再按条目里的 <code>files[].path</code> 拉取源码，写进当前项目。</p>
+<p><code>registry.json</code> 描述这个 registry 自己：<code>name</code>、<code>description</code>、<code>version</code>、初始化时要装的 <code>devDependencies</code>，以及 <code>items</code> 清单。每个条目有 <code>name</code>、<code>type</code>、<code>when</code> 和文件列表。<code>when</code> 为 <code>on-init</code> 的条目会在 <code>init</code> 时装上；<code>on-depended</code> 的条目要等 <code>add</code>，或被其它条目的 <code>registryDependencies</code> 带到。</p>
+<p>当前公开的官方 registry 有两个。</p>
+<h3 id="weme-uislim">weme-ui/slim</h3>
+<p>仓库：<a href="https://github.com/weme-ui/slim">https://github.com/weme-ui/slim</a></p>
+<p><code>weme-ui/slim</code> 是 CLI 的默认 registry。<code>registry.json</code> 里的描述是 <code>The slim registry of Weme UI</code>，版本 <code>1.0.0</code>，<code>access</code> 为 <code>public</code>。当前 <code>main</code> 分支有 71 个条目：60 个 <code>component</code>，8 个 <code>composable</code>，以及 <code>utils</code>、<code>theme-slim</code>、<code>layout-blank</code>。</p>
+<p><code>init</code> 默认使用它。<code>when</code> 为 <code>on-init</code> 的条目是 <code>utils</code>、<code>common</code>、<code>theme-slim</code>。registry 级 <code>devDependencies</code> 包括 <code>@weme-ui/unocss-preset</code>、<code>@weme-ui/utilities</code>、<code>reka-ui</code>、<code>unocss</code> 等。</p>
+<p>不写 registry 前缀时，单段名字会落到这里：</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> init</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> button</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> weme-ui/slim/button</span></span></code></pre>
+<h3 id="weme-uimini">weme-ui/mini</h3>
+<p>仓库：<a href="https://github.com/weme-ui/mini">https://github.com/weme-ui/mini</a></p>
+<p><code>weme-ui/mini</code> 是另一份官方 registry。<code>registry.json</code> 里的描述是 <code>The mini registry of Weme UI</code>，版本 <code>1.0.0</code>，<code>access</code> 为 <code>public</code>。当前 <code>main</code> 分支有 2 个条目：<code>utils</code>（<code>util</code>，<code>on-init</code>）和 <code>theme-mini</code>（<code>theme</code>，<code>on-depended</code>）。registry 级 <code>devDependencies</code> 与 slim 当前清单相同。</p>
+<p>要用 mini 初始化，或在已初始化项目里安装它的条目：</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> init</span><span style="color:#C99076"> --registry</span><span style="color:#C98A7D"> weme-ui/mini</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C99076"> --registry</span><span style="color:#C98A7D"> weme-ui/mini</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> weme-ui/mini/utils</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> weme-ui/mini/theme-mini</span></span></code></pre>
+<p><code>add --registry</code> 只把 <code>weme-ui/mini</code> 写进 <code>weme.config.json</code>。真正装文件要用带条目名的 <code>add</code>。</p>
+<h2 id="名称写法">名称写法</h2>
+<p>解析结果决定去哪个 GitHub 仓库、哪个分支、哪个条目。常见输入如下。</p>
+<table>
+<thead>
+<tr>
+<th>输入</th>
+<th>registry</th>
+<th>条目</th>
+<th>分支</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>button</code></td>
+<td><code>weme-ui/slim</code></td>
+<td><code>button</code></td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td><code>weme-ui/slim</code></td>
+<td><code>weme-ui/slim</code></td>
+<td>无</td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td><code>weme-ui/slim/button</code></td>
+<td><code>weme-ui/slim</code></td>
+<td><code>button</code></td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td><code>weme-ui/slim#dev</code></td>
+<td><code>weme-ui/slim</code></td>
+<td>无</td>
+<td><code>dev</code></td>
+</tr>
+<tr>
+<td><code>weme-ui/slim/button#dev</code></td>
+<td><code>weme-ui/slim</code></td>
+<td><code>button</code></td>
+<td><code>dev</code></td>
+</tr>
+<tr>
+<td><code>https://github.com/weme-ui/slim</code></td>
+<td><code>weme-ui/slim</code></td>
+<td>无</td>
+<td><code>main</code></td>
+</tr>
+<tr>
+<td><code>https://github.com/weme-ui/slim/tree/dev</code></td>
+<td><code>weme-ui/slim</code></td>
+<td>无</td>
+<td><code>dev</code></td>
+</tr>
+<tr>
+<td><code>@weme-ui/slim</code></td>
+<td><code>weme-ui/slim</code></td>
+<td>无</td>
+<td><code>main</code></td>
+</tr>
+</tbody>
+</table>
+<p>只有 GitHub 地址会被接受。主机名不是 <code>github.com</code> 时，解析失败，错误信息以 <code>Invalid registry URL:</code> 开头。分支写成 <code>main</code> 时，结果里不会单独留下 <code>branch</code> 和 <code>repo</code>，读取时仍使用 <code>main</code>。</p>
+<p><code>add</code> 和 <code>update</code> 会把多个名字按 registry、repo、branch 分组。<code>button</code> 和 <code>weme-ui/slim/icon</code> 会进同一组。</p>
+<h2 id="远程读取">远程读取</h2>
+<p>CLI 用 registry 名和分支拼 raw 地址：</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>https://raw.githubusercontent.com/&lt;owner&gt;/&lt;repo&gt;/refs/heads/&lt;branch&gt;/registry.json</span></span>
+<span class="line"><span>https://raw.githubusercontent.com/&lt;owner&gt;/&lt;repo&gt;/refs/heads/&lt;branch&gt;/&lt;file-path&gt;</span></span></code></pre>
+<p><code>registry.json</code> 必须能通过 registry schema。<code>$schema</code> 是 <code>https://weme-ui.github.io/weme-ui/registry.schema.json</code>。条目至少包含 <code>name</code> 和 <code>files</code>。<code>files[].kind</code> 缺省为 <code>file</code>，<code>type</code> 缺省为 <code>component</code>。<code>when</code> 缺省为 <code>on-depended</code>；<code>init</code> 只主动安装 <code>on-init</code>。</p>
+<p>读取结果缓存在项目的 <code>.weme/cache</code>。</p>
+<h2 id="在项目里登记">在项目里登记</h2>
+<p>默认项目在 <code>init</code> 时已经登记 <code>weme-ui/slim</code>。要增加其它 registry：</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C99076"> --registry</span><span style="color:#C98A7D"> owner/repo</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> owner/repo/button</span></span></code></pre>
+<p>第一条只改 <code>weme.config.json</code>。第二条安装条目；查找组件 <code>prefix</code> 时，会用配置里已登记的 registry 记录。</p>
+<h2 id="registry-sync">registry sync</h2>
+<p><code>registry sync</code> 在 registry 仓库本地运行，读取当前目录的 <code>registry.json</code>，按路径扫描源码，把还没有的条目补进去。</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> registry</span><span style="color:#C98A7D"> sync</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> registry</span><span style="color:#C98A7D"> sync</span><span style="color:#C98A7D"> ./packages/ui</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> registry</span><span style="color:#C98A7D"> sync</span><span style="color:#C99076"> --json</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[cwd]</code></td>
+<td>registry 根目录，默认当前目录</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>用 JSON 行输出过程信息</td>
+</tr>
+</tbody>
+</table>
+<p>扫描路径来自 <code>registry.json</code> 的 <code>defaultPaths</code>，缺省时使用与项目相同的默认路径。某个类型对应的目录不存在时，这一类会被跳过。<code>~</code> 本身不扫描。</p>
+<p>扫描规则：</p>
+<ul>
+<li>组件目录：上一级目录名作为条目名，目录里的文件归入同一条目。<code>examples</code> 目录里的文件记为 <code>example</code>，并归到再上一层的组件名。</li>
+<li><code>composables</code>：文件名去掉扩展名后的第一段作为条目名。</li>
+<li><code>themes</code>、<code>layouts</code>：条目名分别加上 <code>theme-</code>、<code>layout-</code> 前缀。</li>
+<li>文件种类：位于 <code>examples</code> 下为 <code>example</code>，<code>.test.ts</code> 结尾为 <code>test</code>，<code>.md</code> 结尾为 <code>doc</code>，其余为 <code>file</code>。</li>
+</ul>
+<p><code>registry.json</code> 里还没有的名字会作为新条目追加。新条目的 <code>when</code> 是 <code>on-depended</code>。组件条目把扫到的文件放进同一个 <code>files</code> 数组；非组件条目按文件各写一条，因此同名非组件可能被写成多条。</p>
+<p>已经存在的条目不会改写 <code>files</code>。扫描结果和现有 <code>files[].path</code> 不一致时，只计入 changed 数量。命令结束时会排序 <code>items</code>、<code>dependencies</code>、<code>devDependencies</code>，写回 <code>registry.json</code>，并在有 <code>format</code> script 时执行 <code>format</code>。成功信息形如：</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="text"><code><span class="line"><span>2 new items, 1 changed items, 10 total items</span></span></code></pre>
+<p><code>registry.json</code> 不存在、为空或无法通过 schema 时，命令失败。</p>
+<h2 id="注意事项">注意事项</h2>
+<ul>
+<li>消费侧命令按 GitHub <code>owner/repo</code> 读取，不会去读本地路径里的 registry。</li>
+<li><code>add --registry</code> 不会检查远程 <code>registry.json</code> 是否存在。</li>
+<li><code>registry sync</code> 不要求项目已经 <code>init</code>，它只处理当前目录的 <code>registry.json</code>。</li>
+<li>已有条目的文件清单需要手工改 <code>registry.json</code>，或在确认差异后自行更新。<code>sync</code> 只报告 changed，不改这些条目。</li>
+</ul>
+<h2 id="相关页面">相关页面</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/init/">init</a></li>
+<li><a href="/weme-ui/docs/cli/add/">add</a></li>
+<li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li>
+</ul>
+</article></div><footer class="site-foot"><span>早期开发，请勿用于生产</span><span>MIT · 2026</span></footer><script type="module">function e(){document.querySelectorAll(`[data-copy-command]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.dataset.copyCommand;if(!t)return;let n=e.dataset.labelIdle||`复制`,r=e.dataset.labelDone||`已复制`;try{await navigator.clipboard.writeText(t),e.textContent=r,window.setTimeout(()=>{e.textContent=n},1600)}catch{e.textContent=`复制失败`,window.setTimeout(()=>{e.textContent=n},1600)}})})}function t(){let e=document.querySelectorAll(`.nav-dropdown`);document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&e.forEach(e=>{e.contains(n)||(e.open=!1)})}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.forEach(e=>{e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())})})}e(),t();</script></body></html>

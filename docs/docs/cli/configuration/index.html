@@ -1,0 +1,142 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>项目配置 — Weme UI</title><meta name="description" content="项目配置"><link rel="icon" type="image/svg+xml" href="/weme-ui/weme.svg"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/weme-ui/_astro/LandingLayout.i3MzM1_m.css"></head><body><header class="site-nav"><a class="brand" href="/weme-ui/">WEME<span class="dot">.</span></a><nav class="nav-links" aria-label="页面"><a href="/weme-ui/docs/cli/" aria-current="page">CLI</a><details class="nav-dropdown"><summary>Registry</summary><div class="nav-dropdown-menu"><a href="https://github.com/weme-ui/mini" target="_blank" rel="noreferrer">mini</a><a href="https://github.com/weme-ui/slim" target="_blank" rel="noreferrer">slim</a></div></details><a href="/weme-ui/docs/unocss-preset/">Preset</a><a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a></nav></header><div class="docs-shell"><nav class="docs-nav" aria-label="CLI 文档"><div class="docs-group"><p>入门</p><ul><li><a href="/weme-ui/docs/cli/">概览</a></li><li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li></ul></div><div class="docs-group"><p>命令</p><ul><li><a href="/weme-ui/docs/cli/init/">init</a></li><li><a href="/weme-ui/docs/cli/add/">add</a></li><li><a href="/weme-ui/docs/cli/update/">update</a></li></ul></div><div class="docs-group"><p>项目与注册表</p><ul><li><a href="/weme-ui/docs/cli/configuration/" aria-current="page">项目配置</a></li><li><a href="/weme-ui/docs/cli/registries/">注册表</a></li></ul></div></nav><article class="prose"><h1 id="项目配置">项目配置</h1>
+<p>Weme UI 项目靠三份文件协作：<code>weme.config.json</code> 描述路径和 registry，<code>.weme/weme.lock.json</code> 记录已安装条目，<code>uno.config.ts</code> 接入 <code>@weme-ui/unocss-preset</code>。<code>init</code> 会生成这三份文件；之后 <code>add</code> 和 <code>update</code> 按这里的路径落盘。</p>
+<h2 id="使用场景">使用场景</h2>
+<ul>
+<li>要把组件放到 <code>src/components</code> 以外的目录。</li>
+<li>多个 registry 的组件需要不同安装前缀。</li>
+<li>需要核对 lockfile 里的 <code>source</code> 和 <code>dest</code>。</li>
+<li>要改 <code>init</code> 生成的 UnoCSS 配置。</li>
+</ul>
+<h2 id="初始化判定">初始化判定</h2>
+<p>CLI 认为项目已经初始化，当且仅当下面四个路径都存在且内容非空：</p>
+<ul>
+<li><code>package.json</code></li>
+<li><code>weme.config.json</code></li>
+<li><code>uno.config.ts</code></li>
+<li><code>.weme/weme.lock.json</code></li>
+</ul>
+<p><code>add</code> 和 <code>update</code> 在判定失败时退出。<code>init</code> 在判定成功时退出。</p>
+<h2 id="wemeconfigjson">weme.config.json</h2>
+<p><code>$schema</code> 指向 <code>https://weme-ui.github.io/weme-ui/config.schema.json</code>。<code>init</code> 写入的默认配置见 <a href="/weme-ui/docs/cli/init/">init</a>。</p>
+<h3 id="paths">paths</h3>
+<p><code>paths</code> 决定各类文件的安装目录。缺省值是：</p>
+<table>
+<thead>
+<tr>
+<th>键</th>
+<th>默认值</th>
+<th>展开后</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>~</code></td>
+<td><code>src</code></td>
+<td><code>src</code></td>
+</tr>
+<tr>
+<td><code>component</code></td>
+<td><code>~/components</code></td>
+<td><code>src/components</code></td>
+</tr>
+<tr>
+<td><code>composable</code></td>
+<td><code>~/composables</code></td>
+<td><code>src/composables</code></td>
+</tr>
+<tr>
+<td><code>block</code></td>
+<td><code>~/blocks</code></td>
+<td><code>src/blocks</code></td>
+</tr>
+<tr>
+<td><code>layout</code></td>
+<td><code>~/layouts</code></td>
+<td><code>src/layouts</code></td>
+</tr>
+<tr>
+<td><code>page</code></td>
+<td><code>~/pages</code></td>
+<td><code>src/pages</code></td>
+</tr>
+<tr>
+<td><code>util</code></td>
+<td><code>~/utils</code></td>
+<td><code>src/utils</code></td>
+</tr>
+<tr>
+<td><code>theme</code></td>
+<td><code>~/themes</code></td>
+<td><code>src/themes</code></td>
+</tr>
+</tbody>
+</table>
+<p><code>~/</code> 开头的值会接到 <code>~</code> 后面。配置里没写的键用上表默认值补齐。</p>
+<h3 id="registries">registries</h3>
+<p>每一项至少有 <code>registry</code>，值为 <code>owner/repo</code>。还可以写：</p>
+<table>
+<thead>
+<tr>
+<th>字段</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>repo</code></td>
+<td>带分支的仓库地址，形态为 <code>https://github.com/owner/repo#branch</code></td>
+</tr>
+<tr>
+<td><code>branch</code></td>
+<td>非默认分支名</td>
+</tr>
+<tr>
+<td><code>prefix</code></td>
+<td>组件安装前缀</td>
+</tr>
+<tr>
+<td><code>default</code></td>
+<td>是否为默认 registry</td>
+</tr>
+</tbody>
+</table>
+<p><code>init</code> 会把传入的 <code>--registry</code> 写成 <code>default: true</code>。默认 <code>weme-ui/slim</code> 且分支为 <code>main</code> 时，通常只有 <code>registry</code> 和 <code>default</code>。</p>
+<p><code>add --registry</code> 只追加新的 registry 记录，不会自动填写 <code>prefix</code>。</p>
+<h3 id="prefix-与落盘路径">prefix 与落盘路径</h3>
+<p>安装组件时，CLI 用条目的 <code>registry</code>、<code>repo</code>、<code>branch</code> 在 <code>registries</code> 里查找 <code>prefix</code>。</p>
+<ul>
+<li>有 <code>prefix</code>：<code>src/components/&lt;prefix&gt;/&lt;item&gt;/&lt;filename&gt;</code></li>
+<li>没有 <code>prefix</code>：<code>src/components/&lt;item&gt;/&lt;filename&gt;</code></li>
+</ul>
+<p>非组件文件不使用 <code>prefix</code>，直接落到对应类型目录，文件名取 registry 源路径的最后一段。例如 composable 的 <code>src/composables/use-toggle.ts</code> 会写成项目里的 <code>src/composables/use-toggle.ts</code>。</p>
+<p>lockfile 里，只有 <code>component</code> 类型会记下当时的 <code>prefix</code>。</p>
+<h3 id="unocss">unocss</h3>
+<p><code>unocss.colors</code> 和 <code>unocss.cssVars</code> 可以写在项目配置里。CLI 在安装或更新条目时，会把条目的 <code>cssVars</code> 合并进 <code>unocss.cssVars</code>。<code>theme.accentColors</code> 和 <code>theme.neutralColors</code> 属于配置 schema，当前命令不会读写它们。</p>
+<h2 id="lockfile">lockfile</h2>
+<p>路径是 <code>.weme/weme.lock.json</code>。<code>$schema</code> 指向 <code>https://weme-ui.github.io/weme-ui/lockfile.schema.json</code>。<code>items</code> 里每一项记录：</p>
+<ul>
+<li><code>name</code>、<code>type</code>、<code>registry</code></li>
+<li>可选的 <code>repo</code>、<code>branch</code>、<code>prefix</code></li>
+<li><code>files[]</code>：<code>kind</code>、<code>source</code>、<code>dest</code></li>
+</ul>
+<p><code>source</code> 是 registry 仓库内的路径。<code>dest</code> 是项目内的安装路径。<code>update</code> 用 <code>dest</code> 读本地文件，用 <code>source</code> 对齐 registry 文件。</p>
+<p>同一 <code>name</code> 可以因为 <code>registry</code>、<code>repo</code>、<code>branch</code> 不同而并存。查找已安装条目时：有 <code>repo</code> 就按 <code>repo</code> 加 <code>name</code>；否则有 <code>branch</code> 就按 <code>registry</code>、<code>branch</code>、<code>name</code>；否则按 <code>registry</code> 加 <code>name</code>。</p>
+<p>远程读取的缓存放在 <code>.weme/cache</code>。</p>
+<h2 id="unoconfigts">uno.config.ts</h2>
+<p><code>init</code> 生成的配置把 <code>presetWemeUI()</code> 放进 UnoCSS <code>presets</code>，并声明常见源码后缀的扫描范围。preset 的用法见 <a href="/weme-ui/docs/unocss-preset/getting-started/">快速开始</a>。</p>
+<p>已有项目再次满足「存在 <code>weme.config.json</code>」时，<code>init</code> 仍会重写这份 <code>uno.config.ts</code>。</p>
+<h2 id="注意事项">注意事项</h2>
+<ul>
+<li>改 <code>paths</code> 只影响之后的安装。已经写进 lockfile 的 <code>dest</code> 不会自动搬家。</li>
+<li>改 <code>prefix</code> 同样只影响之后安装的组件。</li>
+<li>空文件会被当成不存在。初始化判定和读取配置都走这一规则。</li>
+<li><code>.weme</code> 是 CLI 的工作目录，lockfile 和缓存都在这里。</li>
+</ul>
+<h2 id="相关页面">相关页面</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/init/">init</a></li>
+<li><a href="/weme-ui/docs/cli/add/">add</a></li>
+<li><a href="/weme-ui/docs/cli/update/">update</a></li>
+<li><a href="/weme-ui/docs/cli/registries/">注册表</a></li>
+</ul>
+</article></div><footer class="site-foot"><span>早期开发，请勿用于生产</span><span>MIT · 2026</span></footer><script type="module">function e(){document.querySelectorAll(`[data-copy-command]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.dataset.copyCommand;if(!t)return;let n=e.dataset.labelIdle||`复制`,r=e.dataset.labelDone||`已复制`;try{await navigator.clipboard.writeText(t),e.textContent=r,window.setTimeout(()=>{e.textContent=n},1600)}catch{e.textContent=`复制失败`,window.setTimeout(()=>{e.textContent=n},1600)}})})}function t(){let e=document.querySelectorAll(`.nav-dropdown`);document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&e.forEach(e=>{e.contains(n)||(e.open=!1)})}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.forEach(e=>{e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())})})}e(),t();</script></body></html>

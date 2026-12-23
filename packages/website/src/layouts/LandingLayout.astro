@@ -7,11 +7,12 @@ import { withBase } from '../lib/base'
 interface Props {
   title: string
   description?: string
-  section?: 'preset'
+  section?: 'preset' | 'cli'
 }
 
 const { title, description, section } = Astro.props
 const home = withBase('/')
+const cli = withBase('/docs/cli/')
 const preset = withBase('/docs/unocss-preset/')
 const year = new Date().getFullYear()
 const logoHref = withBase('/weme.svg')
@@ -31,9 +32,16 @@ const logoHref = withBase('/weme.svg')
     <header class="site-nav">
       <a class="brand" href={home}>WEME<span class="dot">.</span></a>
       <nav class="nav-links" aria-label="页面">
-        <a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a>
-        <a href="https://weme-ui.github.io/slim" target="_blank" rel="noreferrer">slim</a>
+        <a href={cli} aria-current={section === 'cli' ? 'page' : undefined}>CLI</a>
+        <details class="nav-dropdown">
+          <summary>Registry</summary>
+          <div class="nav-dropdown-menu">
+            <a href="https://github.com/weme-ui/mini" target="_blank" rel="noreferrer">mini</a>
+            <a href="https://github.com/weme-ui/slim" target="_blank" rel="noreferrer">slim</a>
+          </div>
+        </details>
         <a href={preset} aria-current={section === 'preset' ? 'page' : undefined}>Preset</a>
+        <a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a>
       </nav>
     </header>
     <slot />

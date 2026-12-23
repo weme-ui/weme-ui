@@ -6,7 +6,7 @@
 </p>
 
 <p align="center">
-  CLI 落地页，并渲染 <code>@weme-ui/unocss-preset</code> 的基础文档。JSON Schema 只托管，不在页面上展示。
+  CLI 落地页，并渲染 CLI 与 <code>@weme-ui/unocss-preset</code> 的基础文档。JSON Schema 只托管，不在页面上展示。
 </p>
 
 <p align="center">
@@ -16,13 +16,14 @@
 ## 职责
 
 1. 构建 CLI 落地页。
-2. 渲染 `packages/unocss-preset/docs`，路径为 `/docs/unocss-preset/`。文档源文件留在 Preset 包内。
-3. 把 `public/*.schema.json` 发布到 GitHub Pages：
+2. 渲染 `packages/cli/docs`，路径为 `/docs/cli/`。文档源文件留在 CLI 包内。
+3. 渲染 `packages/unocss-preset/docs`，路径为 `/docs/unocss-preset/`。文档源文件留在 Preset 包内。
+4. 把 `public/*.schema.json` 发布到 GitHub Pages：
    - `https://weme-ui.github.io/weme-ui/config.schema.json`
    - `https://weme-ui.github.io/weme-ui/lockfile.schema.json`
    - `https://weme-ui.github.io/weme-ui/registry.schema.json`
 
-组件库在 [weme-ui/slim](https://github.com/weme-ui/slim)。CLI 文档以后放在 `/docs/cli/`，这次不包含。
+组件库在 [weme-ui/slim](https://github.com/weme-ui/slim)。
 
 Schema 源文件由 `@weme-ui/schema` 的 `build:docs` 写入 `public/`。构建产物输出到仓库根目录 `docs/`，用于 GitHub Pages。
 

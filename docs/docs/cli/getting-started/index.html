@@ -1,0 +1,41 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>快速开始 — Weme UI</title><meta name="description" content="快速开始"><link rel="icon" type="image/svg+xml" href="/weme-ui/weme.svg"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/weme-ui/_astro/LandingLayout.i3MzM1_m.css"></head><body><header class="site-nav"><a class="brand" href="/weme-ui/">WEME<span class="dot">.</span></a><nav class="nav-links" aria-label="页面"><a href="/weme-ui/docs/cli/" aria-current="page">CLI</a><details class="nav-dropdown"><summary>Registry</summary><div class="nav-dropdown-menu"><a href="https://github.com/weme-ui/mini" target="_blank" rel="noreferrer">mini</a><a href="https://github.com/weme-ui/slim" target="_blank" rel="noreferrer">slim</a></div></details><a href="/weme-ui/docs/unocss-preset/">Preset</a><a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a></nav></header><div class="docs-shell"><nav class="docs-nav" aria-label="CLI 文档"><div class="docs-group"><p>入门</p><ul><li><a href="/weme-ui/docs/cli/">概览</a></li><li><a href="/weme-ui/docs/cli/getting-started/" aria-current="page">快速开始</a></li></ul></div><div class="docs-group"><p>命令</p><ul><li><a href="/weme-ui/docs/cli/init/">init</a></li><li><a href="/weme-ui/docs/cli/add/">add</a></li><li><a href="/weme-ui/docs/cli/update/">update</a></li></ul></div><div class="docs-group"><p>项目与注册表</p><ul><li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li><li><a href="/weme-ui/docs/cli/registries/">注册表</a></li></ul></div></nav><article class="prose"><h1 id="快速开始">快速开始</h1>
+<p>这一页只解决三件事：初始化项目、装上一个组件、确认源码落到了仓库里。命令入口与落地页一致，使用 <code>pnpm dlx @weme-ui/weme-ui</code>。</p>
+<h2 id="使用场景">使用场景</h2>
+<ul>
+<li>空目录里要起一个带 UnoCSS 的 Weme UI 项目。</li>
+<li>已有前端仓库，要把 <code>weme-ui/slim</code> 的组件源码拷进来改。</li>
+<li>需要确认默认 registry、默认路径，以及 <code>add</code> 默认只装 <code>file</code>。</li>
+</ul>
+<h2 id="环境">环境</h2>
+<p><code>package.json</code> 要求 Node <code>&gt;=22.14.0</code>，Bun <code>&gt;=1.3.12</code>。<code>init</code> 在目录里还没有 <code>package.json</code> 时会执行 <code>git clone</code>，本机需要能访问 GitHub。</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> init</span></span></code></pre>
+<p>空目录执行后，CLI 会克隆 <code>https://github.com/weme-ui/vite-starter.git</code>，写入项目文件，再安装依赖。已有 <code>package.json</code> 的仓库会跳过克隆，只补配置和依赖。</p>
+<p>初始化完成后，项目根目录应同时具备这四个文件：</p>
+<ul>
+<li><code>package.json</code></li>
+<li><code>weme.config.json</code></li>
+<li><code>uno.config.ts</code></li>
+<li><code>.weme/weme.lock.json</code></li>
+</ul>
+<p>缺其中任意一个，后续的 <code>add</code> 和 <code>update</code> 会报 <code>Weme UI is not initialized</code>。</p>
+<h2 id="添加组件">添加组件</h2>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> weme-ui/slim/button</span></span></code></pre>
+<p><code>button</code> 这种单段名字会落到默认 registry <code>weme-ui/slim</code>，所以上面这条也可以写成：</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> button</span></span></code></pre>
+<p><code>add</code> 的 <code>--kinds</code> 默认是 <code>file</code>。组件文件会写到 <code>src/components/button/</code>，文件名取 registry 源路径的最后一段。<code>button</code> 若声明了 <code>registryDependencies</code>，这些依赖项会一起装上。条目上的 <code>dependencies</code> 和 <code>devDependencies</code> 会写入当前项目的 <code>package.json</code>。</p>
+<p>装完后可以在 <code>.weme/weme.lock.json</code> 里看到 <code>button</code> 的 <code>source</code> 与 <code>dest</code>。之后 registry 源码有变化，用 <code>update</code> 按文件确认是否覆盖本地。</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> update</span><span style="color:#C98A7D"> button</span></span></code></pre>
+<h2 id="注意事项">注意事项</h2>
+<ul>
+<li>已经初始化过的目录再跑 <code>init</code> 会失败，错误信息是 <code>Weme UI is already initialized</code>。</li>
+<li><code>add</code> 默认不装 <code>doc</code>、<code>example</code>、<code>test</code>。需要这些文件时加上 <code>--kinds file,doc</code>。</li>
+<li><code>init</code> 安装 <code>when</code> 为 <code>on-init</code> 的条目时，文件种类是 <code>file</code> 和 <code>doc</code>。</li>
+<li>项目 <code>package.json</code> 里如果有 <code>format</code> script，<code>init</code>、<code>add</code>、<code>update</code> 结束前会尝试执行它。</li>
+</ul>
+<h2 id="相关页面">相关页面</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/init/">init</a></li>
+<li><a href="/weme-ui/docs/cli/add/">add</a></li>
+<li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li>
+</ul>
+</article></div><footer class="site-foot"><span>早期开发，请勿用于生产</span><span>MIT · 2026</span></footer><script type="module">function e(){document.querySelectorAll(`[data-copy-command]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.dataset.copyCommand;if(!t)return;let n=e.dataset.labelIdle||`复制`,r=e.dataset.labelDone||`已复制`;try{await navigator.clipboard.writeText(t),e.textContent=r,window.setTimeout(()=>{e.textContent=n},1600)}catch{e.textContent=`复制失败`,window.setTimeout(()=>{e.textContent=n},1600)}})})}function t(){let e=document.querySelectorAll(`.nav-dropdown`);document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&e.forEach(e=>{e.contains(n)||(e.open=!1)})}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.forEach(e=>{e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())})})}e(),t();</script></body></html>

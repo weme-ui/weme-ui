@@ -1,0 +1,97 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>add — Weme UI</title><meta name="description" content="add"><link rel="icon" type="image/svg+xml" href="/weme-ui/weme.svg"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/weme-ui/_astro/LandingLayout.i3MzM1_m.css"></head><body><header class="site-nav"><a class="brand" href="/weme-ui/">WEME<span class="dot">.</span></a><nav class="nav-links" aria-label="页面"><a href="/weme-ui/docs/cli/" aria-current="page">CLI</a><details class="nav-dropdown"><summary>Registry</summary><div class="nav-dropdown-menu"><a href="https://github.com/weme-ui/mini" target="_blank" rel="noreferrer">mini</a><a href="https://github.com/weme-ui/slim" target="_blank" rel="noreferrer">slim</a></div></details><a href="/weme-ui/docs/unocss-preset/">Preset</a><a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a></nav></header><div class="docs-shell"><nav class="docs-nav" aria-label="CLI 文档"><div class="docs-group"><p>入门</p><ul><li><a href="/weme-ui/docs/cli/">概览</a></li><li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li></ul></div><div class="docs-group"><p>命令</p><ul><li><a href="/weme-ui/docs/cli/init/">init</a></li><li><a href="/weme-ui/docs/cli/add/" aria-current="page">add</a></li><li><a href="/weme-ui/docs/cli/update/">update</a></li></ul></div><div class="docs-group"><p>项目与注册表</p><ul><li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li><li><a href="/weme-ui/docs/cli/registries/">注册表</a></li></ul></div></nav><article class="prose"><h1 id="add">add</h1>
+<p><code>add</code> 把 registry 条目装进已经初始化的项目。默认安装源码文件；条目若已在 lockfile 中，则改走更新流程，按文件展示 diff 并询问是否覆盖。</p>
+<p><code>--registry</code> 是另一种模式：只把 registry 登记进 <code>weme.config.json</code>，不安装条目。</p>
+<h2 id="使用场景">使用场景</h2>
+<ul>
+<li>初始化之后安装 <code>button</code>、<code>icon</code> 这类组件。</li>
+<li>同时装上文档、示例或测试文件。</li>
+<li>项目要接入第二个 registry。</li>
+<li>再次执行同一条 <code>add</code>，查看本地文件和 registry 源码的差异。</li>
+</ul>
+<h2 id="命令">命令</h2>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> button</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> weme-ui/slim/button</span><span style="color:#C98A7D"> weme-ui/slim/icon</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> button</span><span style="color:#C99076"> --kinds</span><span style="color:#C98A7D"> file,doc</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> button</span><span style="color:#C99076"> --kinds</span><span style="color:#C98A7D"> file,doc,example,test</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C99076"> --registry</span><span style="color:#C98A7D"> weme-ui/acme</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> button</span><span style="color:#C99076"> --cwd</span><span style="color:#C98A7D"> ./my-app</span><span style="color:#C99076"> -y</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> button</span><span style="color:#C99076"> --json</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>&lt;items...&gt;</code></td>
+<td>要添加的条目或 registry，至少一项</td>
+</tr>
+<tr>
+<td><code>--cwd</code></td>
+<td>项目根目录，默认当前目录</td>
+</tr>
+<tr>
+<td><code>--kinds</code></td>
+<td>要安装的文件种类，默认 <code>file</code>。可用值：<code>file</code>、<code>doc</code>、<code>example</code>、<code>test</code>，逗号分隔</td>
+</tr>
+<tr>
+<td><code>--registry</code></td>
+<td>把参数当作 registry 名称，写入项目配置</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>用 JSON 行输出过程信息</td>
+</tr>
+<tr>
+<td><code>-y</code></td>
+<td>更新已安装文件时全部确认</td>
+</tr>
+</tbody>
+</table>
+<p>项目必须已经初始化，否则报 <code>Weme UI is not initialized</code>。没有传入任何名字时，报 <code>No items to add</code>。</p>
+<h2 id="条目名">条目名</h2>
+<p>单段名字使用默认 registry <code>weme-ui/slim</code>。完整写法是 <code>owner/repo/item</code>。分支可以写在 <code>#</code> 后面，也可以用 GitHub URL。细则见 <a href="/weme-ui/docs/cli/registries/">注册表</a>。</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> button</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> weme-ui/slim/button</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C98A7D"> weme-ui/slim/button#dev</span></span></code></pre>
+<p>CLI 读取 <code>https://raw.githubusercontent.com/&lt;owner&gt;/&lt;repo&gt;/refs/heads/&lt;branch&gt;/registry.json</code>，再按条目的 <code>files[].path</code> 拉取源码。条目的 <code>registryDependencies</code> 会先装依赖项，再装当前项。registry 的 <code>exclude</code> 列表中的名字会被跳过。</p>
+<h2 id="新条目如何落盘">新条目如何落盘</h2>
+<p>对尚未写入 lockfile 的条目，CLI 只安装 <code>--kinds</code> 里列出的文件。</p>
+<ul>
+<li><code>component</code>：写到 <code>paths.component/&lt;prefix&gt;/&lt;name&gt;/&lt;filename&gt;</code>。registry 没有 <code>prefix</code> 时，中间那一层省略，变成 <code>paths.component/&lt;name&gt;/&lt;filename&gt;</code>。</li>
+<li>其它类型：写到该类型对应的 <code>paths</code> 目录，文件名取源路径最后一段。</li>
+</ul>
+<p>默认 <code>paths.component</code> 是 <code>~/components</code>，<code>~</code> 是 <code>src</code>。因此没有 prefix 时，<code>button</code> 的源码会进 <code>src/components/button/</code>。</p>
+<p>同时会：</p>
+<ul>
+<li>安装条目声明的 <code>dependencies</code> 和 <code>devDependencies</code></li>
+<li>把条目的 <code>cssVars</code> 合并进 <code>weme.config.json</code> 的 <code>unocss.cssVars</code>，已有键保持原值</li>
+<li>把条目和文件的 <code>source</code>、<code>dest</code> 写入 <code>.weme/weme.lock.json</code></li>
+</ul>
+<p>同一 registry 下如果一次传入多个名字，其中一部分已经安装、一部分还没有，当前实现只会处理已经安装的那些名字，去做 diff 确认。尚未安装的名字需要再执行一次 <code>add</code>。</p>
+<h2 id="已安装条目">已安装条目</h2>
+<p>名字已经在 lockfile 中时，<code>add</code> 会拉取 registry 当前源码，按文件比较哈希。有差异就打印 diff，并询问 <code>Do you want to update?</code>。确认后覆盖 <code>dest</code> 指向的本地文件，并更新 lockfile。<code>-y</code> 会跳过询问，全部覆盖。</p>
+<p>没有内容差异的文件仍会留在这次更新记录里，但不会改写本地内容。</p>
+<h2 id="登记-registry">登记 registry</h2>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C99076"> --registry</span><span style="color:#C98A7D"> weme-ui/acme</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> add</span><span style="color:#C99076"> --registry</span><span style="color:#C98A7D"> weme-ui/acme#dev</span></span></code></pre>
+<p>这会解析名称，把尚未出现过的 registry 追加到 <code>weme.config.json</code> 的 <code>registries</code>。已经登记过的同名 registry 不会重复写入。这一步不安装任何条目，也不改 lockfile。</p>
+<p>登记之后，就可以用 <code>owner/repo/item</code> 从该 registry 安装条目。组件目录要不要加前缀，取决于该 registry 在配置里有没有 <code>prefix</code>，需要的话手动改 <code>weme.config.json</code>。</p>
+<h2 id="注意事项">注意事项</h2>
+<ul>
+<li><code>--kinds</code> 按逗号切开，不会去掉空格。写成 <code>file,doc</code>，不要写成 <code>file, doc</code>。</li>
+<li>默认只装 <code>file</code>。<code>init</code> 安装 <code>on-init</code> 条目时用的是 <code>file</code> 和 <code>doc</code>，和 <code>add</code> 的默认值不同。</li>
+<li>文件目标路径由 CLI 按类型和条目名计算，文件名取源路径最后一段。</li>
+<li>项目有 <code>format</code> script 时，确认更新并写回文件后会尝试执行 <code>format</code>。只添加新条目、没有进入更新分支时，这次 <code>add</code> 不会跑 <code>format</code>。</li>
+<li><code>--json</code> 下确认询问仍会在 <code>-y</code> 未开启时出现；diff 框不会打印。</li>
+</ul>
+<h2 id="相关页面">相关页面</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li>
+<li><a href="/weme-ui/docs/cli/update/">update</a></li>
+<li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li>
+<li><a href="/weme-ui/docs/cli/registries/">注册表</a></li>
+</ul>
+</article></div><footer class="site-foot"><span>早期开发，请勿用于生产</span><span>MIT · 2026</span></footer><script type="module">function e(){document.querySelectorAll(`[data-copy-command]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.dataset.copyCommand;if(!t)return;let n=e.dataset.labelIdle||`复制`,r=e.dataset.labelDone||`已复制`;try{await navigator.clipboard.writeText(t),e.textContent=r,window.setTimeout(()=>{e.textContent=n},1600)}catch{e.textContent=`复制失败`,window.setTimeout(()=>{e.textContent=n},1600)}})})}function t(){let e=document.querySelectorAll(`.nav-dropdown`);document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&e.forEach(e=>{e.contains(n)||(e.open=!1)})}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.forEach(e=>{e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())})})}e(),t();</script></body></html>

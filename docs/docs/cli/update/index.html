@@ -1,0 +1,63 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>update — Weme UI</title><meta name="description" content="update"><link rel="icon" type="image/svg+xml" href="/weme-ui/weme.svg"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/weme-ui/_astro/LandingLayout.i3MzM1_m.css"></head><body><header class="site-nav"><a class="brand" href="/weme-ui/">WEME<span class="dot">.</span></a><nav class="nav-links" aria-label="页面"><a href="/weme-ui/docs/cli/" aria-current="page">CLI</a><details class="nav-dropdown"><summary>Registry</summary><div class="nav-dropdown-menu"><a href="https://github.com/weme-ui/mini" target="_blank" rel="noreferrer">mini</a><a href="https://github.com/weme-ui/slim" target="_blank" rel="noreferrer">slim</a></div></details><a href="/weme-ui/docs/unocss-preset/">Preset</a><a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a></nav></header><div class="docs-shell"><nav class="docs-nav" aria-label="CLI 文档"><div class="docs-group"><p>入门</p><ul><li><a href="/weme-ui/docs/cli/">概览</a></li><li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li></ul></div><div class="docs-group"><p>命令</p><ul><li><a href="/weme-ui/docs/cli/init/">init</a></li><li><a href="/weme-ui/docs/cli/add/">add</a></li><li><a href="/weme-ui/docs/cli/update/" aria-current="page">update</a></li></ul></div><div class="docs-group"><p>项目与注册表</p><ul><li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li><li><a href="/weme-ui/docs/cli/registries/">注册表</a></li></ul></div></nav><article class="prose"><h1 id="update">update</h1>
+<p><code>update</code> 把 lockfile 里已安装的条目和 registry 当前源码比较。有差异的文件会打印 diff，并按文件询问是否覆盖本地。</p>
+<h2 id="使用场景">使用场景</h2>
+<ul>
+<li>registry 发布了组件修复，要把本地源码跟上。</li>
+<li>只更新某一个已安装条目。</li>
+<li>CI 或脚本里用 <code>-y</code> 接受全部差异。</li>
+</ul>
+<h2 id="命令">命令</h2>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> update</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> update</span><span style="color:#C98A7D"> button</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> update</span><span style="color:#C98A7D"> weme-ui/slim/button</span><span style="color:#C98A7D"> weme-ui/slim/icon</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> update</span><span style="color:#C99076"> --cwd</span><span style="color:#C98A7D"> ./my-app</span><span style="color:#C99076"> -y</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> update</span><span style="color:#C99076"> --json</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[items...]</code></td>
+<td>要检查的已安装条目。省略则检查 lockfile 中的全部条目</td>
+</tr>
+<tr>
+<td><code>--cwd</code></td>
+<td>项目根目录，默认当前目录</td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>用 JSON 行输出过程信息</td>
+</tr>
+<tr>
+<td><code>-y</code></td>
+<td>全部确认更新</td>
+</tr>
+</tbody>
+</table>
+<p>项目必须已经初始化，否则报 <code>Weme UI is not initialized</code>。</p>
+<p>传入条目名时，解析规则与 <code>add</code> 相同：<code>button</code> 表示默认 registry <code>weme-ui/slim</code> 下的 <code>button</code>。名字必须已经出现在 lockfile 中，否则这一项会被跳过。<code>update</code> 不会安装新条目。</p>
+<h2 id="比较与确认">比较与确认</h2>
+<p>对每个待检查条目，CLI 用 lockfile 里记录的 <code>registry</code>、<code>repo</code>、<code>branch</code> 重新读取 registry，再按文件比较本地 <code>dest</code> 与 registry 源码的哈希。</p>
+<p>有差异时会输出源路径和 diff，并询问 <code>Do you want to update?</code>。默认回答是否。确认后，用 registry 当前内容覆盖该文件的 <code>dest</code>。</p>
+<p>没有差异的文件不会询问，本地内容保持不变。一个条目里只要有至少一个文件被确认更新，CLI 就会写回该条目，并安装这次 registry 条目上声明的 <code>dependencies</code>、<code>devDependencies</code>。<code>cssVars</code> 会写进 <code>weme.config.json</code> 的 <code>unocss.cssVars</code>，同名键会被新值覆盖。</p>
+<p>无论有没有文件被更新，命令结束前都会刷新 lockfile，并在项目存在 <code>format</code> script 时尝试执行 <code>format</code>。成功时输出 <code>Updated successfully</code>。</p>
+<h2 id="和-add-的差别">和 add 的差别</h2>
+<p>对已经安装的名字，<code>add</code> 也会进入同样的 diff 确认。<code>update</code> 专门做这件事，并且可以不带参数，一次检查全部已装条目。<code>add</code> 在名字尚未安装时负责首次落盘；<code>update</code> 遇到未安装的名字会直接跳过。</p>
+<p><code>add</code> 合并 <code>cssVars</code> 时保留已有键。<code>update</code> 写回条目时，同名 CSS 变量以 registry 当前值为准。</p>
+<h2 id="注意事项">注意事项</h2>
+<ul>
+<li>比较范围是 lockfile 里已经记录的文件。当初用 <code>--kinds file</code> 安装的条目，之后即使用 <code>update</code>，也不会自动补装 <code>doc</code>、<code>example</code>、<code>test</code>。要补这些文件，需要再执行带对应 <code>--kinds</code> 的安装流程；当前 <code>add</code> 在条目已存在时走的是更新，不会按新的 <code>--kinds</code> 追加文件。</li>
+<li><code>-y</code> 会接受所有有差异的文件，包括你在本地改过的源码。</li>
+<li><code>--json</code> 下仍会询问，除非同时加了 <code>-y</code>。</li>
+</ul>
+<h2 id="相关页面">相关页面</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/add/">add</a></li>
+<li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li>
+<li><a href="/weme-ui/docs/cli/registries/">注册表</a></li>
+</ul>
+</article></div><footer class="site-foot"><span>早期开发，请勿用于生产</span><span>MIT · 2026</span></footer><script type="module">function e(){document.querySelectorAll(`[data-copy-command]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.dataset.copyCommand;if(!t)return;let n=e.dataset.labelIdle||`复制`,r=e.dataset.labelDone||`已复制`;try{await navigator.clipboard.writeText(t),e.textContent=r,window.setTimeout(()=>{e.textContent=n},1600)}catch{e.textContent=`复制失败`,window.setTimeout(()=>{e.textContent=n},1600)}})})}function t(){let e=document.querySelectorAll(`.nav-dropdown`);document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&e.forEach(e=>{e.contains(n)||(e.open=!1)})}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.forEach(e=>{e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())})})}e(),t();</script></body></html>

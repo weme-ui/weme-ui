@@ -1,0 +1,19 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>概览 — Weme UI</title><meta name="description" content="概览"><link rel="icon" type="image/svg+xml" href="/weme-ui/weme.svg"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/weme-ui/_astro/LandingLayout.i3MzM1_m.css"></head><body><header class="site-nav"><a class="brand" href="/weme-ui/">WEME<span class="dot">.</span></a><nav class="nav-links" aria-label="页面"><a href="/weme-ui/docs/cli/" aria-current="page">CLI</a><details class="nav-dropdown"><summary>Registry</summary><div class="nav-dropdown-menu"><a href="https://github.com/weme-ui/mini" target="_blank" rel="noreferrer">mini</a><a href="https://github.com/weme-ui/slim" target="_blank" rel="noreferrer">slim</a></div></details><a href="/weme-ui/docs/unocss-preset/">Preset</a><a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a></nav></header><div class="docs-shell"><nav class="docs-nav" aria-label="CLI 文档"><div class="docs-group"><p>入门</p><ul><li><a href="/weme-ui/docs/cli/" aria-current="page">概览</a></li><li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li></ul></div><div class="docs-group"><p>命令</p><ul><li><a href="/weme-ui/docs/cli/init/">init</a></li><li><a href="/weme-ui/docs/cli/add/">add</a></li><li><a href="/weme-ui/docs/cli/update/">update</a></li></ul></div><div class="docs-group"><p>项目与注册表</p><ul><li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li><li><a href="/weme-ui/docs/cli/registries/">注册表</a></li></ul></div></nav><article class="prose"><h1 id="weme-uiweme-ui">@weme-ui/weme-ui</h1>
+<p><code>@weme-ui/weme-ui</code> 是 Weme UI 的命令行工具。它把 registry 里的组件、文档、示例和测试源码装进当前仓库，并维护 <code>weme.config.json</code> 与 <code>.weme/weme.lock.json</code>。包的可执行文件名是 <code>weme-cli</code>。</p>
+<p>默认 registry 是 <code>weme-ui/slim</code>。组件库本身在 <a href="https://github.com/weme-ui/slim">weme-ui/slim</a>。</p>
+<h2 id="入门">入门</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li>
+</ul>
+<h2 id="命令">命令</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/init/">init</a></li>
+<li><a href="/weme-ui/docs/cli/add/">add</a></li>
+<li><a href="/weme-ui/docs/cli/update/">update</a></li>
+</ul>
+<h2 id="项目与注册表">项目与注册表</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li>
+<li><a href="/weme-ui/docs/cli/registries/">注册表</a></li>
+</ul>
+</article></div><footer class="site-foot"><span>早期开发，请勿用于生产</span><span>MIT · 2026</span></footer><script type="module">function e(){document.querySelectorAll(`[data-copy-command]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.dataset.copyCommand;if(!t)return;let n=e.dataset.labelIdle||`复制`,r=e.dataset.labelDone||`已复制`;try{await navigator.clipboard.writeText(t),e.textContent=r,window.setTimeout(()=>{e.textContent=n},1600)}catch{e.textContent=`复制失败`,window.setTimeout(()=>{e.textContent=n},1600)}})})}function t(){let e=document.querySelectorAll(`.nav-dropdown`);document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&e.forEach(e=>{e.contains(n)||(e.open=!1)})}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.forEach(e=>{e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())})})}e(),t();</script></body></html>

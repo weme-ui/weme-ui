@@ -1,0 +1,89 @@
+<!DOCTYPE html><html lang="zh-CN" class="dark"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>init — Weme UI</title><meta name="description" content="init"><link rel="icon" type="image/svg+xml" href="/weme-ui/weme.svg"><script>document.documentElement.classList.add('js')</script><link rel="stylesheet" href="/weme-ui/_astro/LandingLayout.i3MzM1_m.css"></head><body><header class="site-nav"><a class="brand" href="/weme-ui/">WEME<span class="dot">.</span></a><nav class="nav-links" aria-label="页面"><a href="/weme-ui/docs/cli/" aria-current="page">CLI</a><details class="nav-dropdown"><summary>Registry</summary><div class="nav-dropdown-menu"><a href="https://github.com/weme-ui/mini" target="_blank" rel="noreferrer">mini</a><a href="https://github.com/weme-ui/slim" target="_blank" rel="noreferrer">slim</a></div></details><a href="/weme-ui/docs/unocss-preset/">Preset</a><a href="https://github.com/weme-ui/weme-ui" target="_blank" rel="noreferrer">GitHub</a></nav></header><div class="docs-shell"><nav class="docs-nav" aria-label="CLI 文档"><div class="docs-group"><p>入门</p><ul><li><a href="/weme-ui/docs/cli/">概览</a></li><li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li></ul></div><div class="docs-group"><p>命令</p><ul><li><a href="/weme-ui/docs/cli/init/" aria-current="page">init</a></li><li><a href="/weme-ui/docs/cli/add/">add</a></li><li><a href="/weme-ui/docs/cli/update/">update</a></li></ul></div><div class="docs-group"><p>项目与注册表</p><ul><li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li><li><a href="/weme-ui/docs/cli/registries/">注册表</a></li></ul></div></nav><article class="prose"><h1 id="init">init</h1>
+<p><code>init</code> 把当前目录变成可安装 registry 条目的 Weme UI 项目。它会准备模板或沿用已有 <code>package.json</code>，写入 <code>weme.config.json</code> 和 <code>uno.config.ts</code>，安装依赖，再把 registry 里 <code>when</code> 为 <code>on-init</code> 的条目装进仓库。</p>
+<h2 id="使用场景">使用场景</h2>
+<ul>
+<li>空目录要一份可运行的起步项目。</li>
+<li>已有仓库，只缺 Weme UI 的配置、UnoCSS preset 和默认条目。</li>
+<li>要用非默认 registry，或指定 GitHub 分支初始化。</li>
+</ul>
+<h2 id="命令">命令</h2>
+<p>工作目录是位置参数，默认是当前目录。</p>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="bash"><code><span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> init</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> init</span><span style="color:#C98A7D"> ./my-app</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> init</span><span style="color:#C99076"> --registry</span><span style="color:#C98A7D"> weme-ui/slim</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> init</span><span style="color:#C99076"> --registry</span><span style="color:#C98A7D"> weme-ui/slim#dev</span></span>
+<span class="line"><span style="color:#80A665">pnpm</span><span style="color:#C98A7D"> dlx</span><span style="color:#C98A7D"> @weme-ui/weme-ui</span><span style="color:#C98A7D"> init</span><span style="color:#C99076"> --json</span></span></code></pre>
+<table>
+<thead>
+<tr>
+<th>参数</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>[cwd]</code></td>
+<td>项目根目录，默认当前目录</td>
+</tr>
+<tr>
+<td><code>--registry</code></td>
+<td>初始化使用的 registry，默认 <code>weme-ui/slim</code></td>
+</tr>
+<tr>
+<td><code>--json</code></td>
+<td>用 JSON 行输出过程信息</td>
+</tr>
+</tbody>
+</table>
+<p><code>--registry</code> 接受与条目名相同的写法，例如 <code>weme-ui/slim</code>、<code>https://github.com/weme-ui/slim</code>、<code>weme-ui/slim#dev</code>。解析规则见 <a href="/weme-ui/docs/cli/registries/">注册表</a>。</p>
+<h2 id="执行顺序">执行顺序</h2>
+<ol>
+<li>若项目已初始化，直接失败。已初始化的判定是同时存在非空的 <code>uno.config.ts</code>、<code>weme.config.json</code>、<code>.weme/weme.lock.json</code>、<code>package.json</code>。</li>
+<li>若没有 <code>package.json</code>，浅克隆 <code>https://github.com/weme-ui/vite-starter.git</code> 到 <code>.weme/repository</code>，把尚不存在的文件拷到项目根目录，然后删掉这份临时克隆。已存在的文件不会被覆盖。</li>
+<li>若没有 <code>weme.config.json</code>，按 <code>--registry</code> 生成一份。默认内容如下。<code>repo</code> 和 <code>branch</code> 只有在指定了非 <code>main</code> 分支时才会写入。</li>
+</ol>
+<pre class="astro-code vitesse-black" style="background-color:#000;color:#dbd7cacc; overflow-x: auto;" tabindex="0" data-language="json"><code><span class="line"><span style="color:#444444">{</span></span>
+<span class="line"><span style="color:#B8A96577">  "</span><span style="color:#B8A965">$schema</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">https://weme-ui.github.io/weme-ui/config.schema.json</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">  "</span><span style="color:#B8A965">registries</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#444444"> [</span></span>
+<span class="line"><span style="color:#444444">    {</span></span>
+<span class="line"><span style="color:#B8A96577">      "</span><span style="color:#B8A965">registry</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">weme-ui/slim</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">      "</span><span style="color:#B8A965">default</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#4D9375"> true</span></span>
+<span class="line"><span style="color:#444444">    }</span></span>
+<span class="line"><span style="color:#444444">  ],</span></span>
+<span class="line"><span style="color:#B8A96577">  "</span><span style="color:#B8A965">paths</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#444444"> {</span></span>
+<span class="line"><span style="color:#B8A96577">    "</span><span style="color:#B8A965">~</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">src</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">    "</span><span style="color:#B8A965">component</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">~/components</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">    "</span><span style="color:#B8A965">composable</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">~/composables</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">    "</span><span style="color:#B8A965">block</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">~/blocks</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">    "</span><span style="color:#B8A965">layout</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">~/layouts</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">    "</span><span style="color:#B8A965">page</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">~/pages</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">    "</span><span style="color:#B8A965">util</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">~/utils</span><span style="color:#C98A7D77">"</span><span style="color:#444444">,</span></span>
+<span class="line"><span style="color:#B8A96577">    "</span><span style="color:#B8A965">theme</span><span style="color:#B8A96577">"</span><span style="color:#444444">:</span><span style="color:#C98A7D77"> "</span><span style="color:#C98A7D">~/themes</span><span style="color:#C98A7D77">"</span></span>
+<span class="line"><span style="color:#444444">  }</span></span>
+<span class="line"><span style="color:#444444">}</span></span></code></pre>
+<ol start="4">
+<li>只要已经有 <code>weme.config.json</code>，就写入 <code>uno.config.ts</code>。这份文件会覆盖同名旧文件。生成内容使用 <code>@weme-ui/unocss-preset</code> 的 <code>presetWemeUI()</code>。</li>
+<li>安装当前项目依赖。</li>
+<li>读取 registry 的 <code>registry.json</code>，安装其中的 <code>dependencies</code>、<code>devDependencies</code>，以及 <code>when</code> 为 <code>on-init</code> 的条目。这些条目会带上它们的 <code>registryDependencies</code>。安装的文件种类是 <code>file</code> 和 <code>doc</code>。</li>
+<li>若此时项目已满足初始化条件，并且 <code>package.json</code> 里有 <code>format</code> script，就执行 <code>format</code>。</li>
+</ol>
+<p>成功时输出 <code>Project initialized successfully</code>。</p>
+<h2 id="落盘结果">落盘结果</h2>
+<p><code>on-init</code> 条目按 <a href="/weme-ui/docs/cli/configuration/">项目配置</a> 里的路径规则写入。组件进入 <code>src/components/&lt;name&gt;/</code>。lockfile 写在 <code>.weme/weme.lock.json</code>，<code>$schema</code> 是 <code>https://weme-ui.github.io/weme-ui/lockfile.schema.json</code>。</p>
+<p>registry 条目上的 <code>cssVars</code> 会合并进 <code>weme.config.json</code> 的 <code>unocss.cssVars</code>。合并时已有键保持原值。</p>
+<h2 id="注意事项">注意事项</h2>
+<ul>
+<li>目录里已有 <code>package.json</code> 时不会克隆模板，也不会补齐模板里的其它文件。</li>
+<li>已有 <code>weme.config.json</code> 时不会改写其中的 <code>registries</code> 或 <code>paths</code>。</li>
+<li><code>uno.config.ts</code> 在 <code>weme.config.json</code> 存在时总会重写。</li>
+<li>依赖安装没有真正跑起来时，后续读取 registry、安装 <code>on-init</code> 条目会跳过。lockfile 若因此没有生成，项目仍不算初始化完成。</li>
+<li>远程 registry 从 GitHub raw 读取，地址形态是 <code>https://raw.githubusercontent.com/&lt;owner&gt;/&lt;repo&gt;/refs/heads/&lt;branch&gt;/registry.json</code>。</li>
+</ul>
+<h2 id="相关页面">相关页面</h2>
+<ul>
+<li><a href="/weme-ui/docs/cli/getting-started/">快速开始</a></li>
+<li><a href="/weme-ui/docs/cli/add/">add</a></li>
+<li><a href="/weme-ui/docs/cli/configuration/">项目配置</a></li>
+<li><a href="/weme-ui/docs/cli/registries/">注册表</a></li>
+</ul>
+</article></div><footer class="site-foot"><span>早期开发，请勿用于生产</span><span>MIT · 2026</span></footer><script type="module">function e(){document.querySelectorAll(`[data-copy-command]`).forEach(e=>{e.addEventListener(`click`,async()=>{let t=e.dataset.copyCommand;if(!t)return;let n=e.dataset.labelIdle||`复制`,r=e.dataset.labelDone||`已复制`;try{await navigator.clipboard.writeText(t),e.textContent=r,window.setTimeout(()=>{e.textContent=n},1600)}catch{e.textContent=`复制失败`,window.setTimeout(()=>{e.textContent=n},1600)}})})}function t(){let e=document.querySelectorAll(`.nav-dropdown`);document.addEventListener(`click`,t=>{let n=t.target;n instanceof Node&&e.forEach(e=>{e.contains(n)||(e.open=!1)})}),document.addEventListener(`keydown`,t=>{t.key===`Escape`&&e.forEach(e=>{e.open&&(e.open=!1,e.querySelector(`summary`)?.focus())})})}e(),t();</script></body></html>

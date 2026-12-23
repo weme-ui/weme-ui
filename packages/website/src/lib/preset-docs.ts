@@ -1,12 +1,16 @@
-export interface PresetDocLink {
-  id: string
-  title: string
-}
+import {
+  PRESET_DOC_COLLECTION,
+  docPath,
+  titleForDoc as titleFromMap,
+  titlesFromNav,
+  type DocGroup,
+  type DocLink,
+} from './docs'
 
-export interface PresetDocGroup {
-  label: string
-  items: PresetDocLink[]
-}
+export type PresetDocLink = DocLink
+export type PresetDocGroup = DocGroup
+
+export { docIdFromEntry, docIdFromRelative } from './docs'
 
 /** 与 `packages/unocss-preset/docs/index.md` 的目录一致。 */
 export const PRESET_DOCS_NAV: PresetDocGroup[] = [
@@ -47,28 +51,13 @@ export const PRESET_DOCS_NAV: PresetDocGroup[] = [
   },
 ]
 
-const titles = new Map(
-  PRESET_DOCS_NAV.flatMap((group) => group.items.map((item) => [item.id, item.title] as const)),
-)
-
-/** `getting-started.md` 或 `index.md` → collection id。 */
-export function docIdFromEntry(entry: string) {
-  const normalized = entry.replace(/\\/g, '/').replace(/^\.\//, '')
-  return docIdFromRelative(normalized)
-}
-
-export function docIdFromRelative(relativePath: string) {
-  const withoutExt = relativePath.replace(/\.md$/, '')
-  const slug = withoutExt.replace(/\/index$/, '').replace(/^index$/, '')
-  return slug || 'index'
-}
+const titles = titlesFromNav(PRESET_DOCS_NAV)
 
 /** 站点根相对路径，不含 `base`。 */
 export function presetDocPath(id: string) {
-  if (id === 'index') return '/docs/unocss-preset/'
-  return `/docs/unocss-preset/${id}/`
+  return docPath(PRESET_DOC_COLLECTION.basePath, id)
 }
 
 export function titleForDoc(id: string) {
-  return titles.get(id) ?? id
+  return titleFromMap(titles, id)
 }

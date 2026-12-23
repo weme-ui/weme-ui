@@ -1,7 +1,7 @@
 import { satteri } from '@astrojs/markdown-satteri'
 import UnoCSS from '@unocss/astro'
 import { defineConfig } from 'astro/config'
-import { rewritePresetDocLinks } from './src/lib/rewrite-doc-links'
+import { rewriteDocLinks } from './src/lib/rewrite-doc-links'
 import { SITE_BASE } from './src/lib/site'
 
 export default defineConfig({
@@ -18,7 +18,7 @@ export default defineConfig({
       theme: 'vitesse-black',
     },
     processor: satteri({
-      mdastPlugins: [rewritePresetDocLinks()],
+      mdastPlugins: [rewriteDocLinks()],
     }),
   },
 })

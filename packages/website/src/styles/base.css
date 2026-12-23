@@ -147,6 +147,64 @@ h3 {
   color: var(--site-ink);
 }
 
+.nav-dropdown {
+  position: relative;
+}
+
+.nav-dropdown summary {
+  display: inline-flex;
+  align-items: center;
+  color: var(--site-muted);
+  cursor: pointer;
+  list-style: none;
+}
+
+.nav-dropdown summary::marker,
+.nav-dropdown summary::-webkit-details-marker {
+  display: none;
+  content: none;
+}
+
+.nav-dropdown summary::after {
+  content: '';
+  display: block;
+  flex: none;
+  width: 0.38em;
+  height: 0.38em;
+  margin-left: 0.42em;
+  border-right: 1px solid currentColor;
+  border-bottom: 1px solid currentColor;
+  transform: rotate(45deg);
+  translate: 0 -0.1em;
+}
+
+.nav-dropdown[open] summary,
+.nav-dropdown summary:hover {
+  color: var(--site-ink);
+}
+
+.nav-dropdown-menu {
+  position: absolute;
+  top: calc(100% + 0.7rem);
+  right: 0;
+  z-index: 20;
+  display: none;
+  min-width: 7.5rem;
+  flex-direction: column;
+  gap: 0.15rem;
+  padding: 0.45rem 0;
+  border: 1px solid var(--site-line);
+  background: var(--site-bg);
+}
+
+.nav-dropdown[open] .nav-dropdown-menu {
+  display: flex;
+}
+
+.nav-dropdown-menu a {
+  padding: 0.45rem 0.9rem;
+}
+
 .site-foot {
   display: flex;
   flex-wrap: wrap;

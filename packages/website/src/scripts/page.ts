@@ -21,4 +21,28 @@ function copyButtons() {
   })
 }
 
+function registryMenu() {
+  const menus = document.querySelectorAll<HTMLDetailsElement>('.nav-dropdown')
+
+  document.addEventListener('click', (event) => {
+    const target = event.target
+    if (!(target instanceof Node)) return
+
+    menus.forEach((menu) => {
+      if (!menu.contains(target)) menu.open = false
+    })
+  })
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape') return
+
+    menus.forEach((menu) => {
+      if (!menu.open) return
+      menu.open = false
+      menu.querySelector('summary')?.focus()
+    })
+  })
+}
+
 copyButtons()
+registryMenu()

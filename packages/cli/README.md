@@ -30,6 +30,10 @@ pnpm dlx @weme-ui/weme-ui init
 pnpm dlx @weme-ui/weme-ui add weme-ui/slim/button
 ```
 
+## 文档
+
+使用说明见 [CLI 文档](https://weme-ui.github.io/weme-ui/docs/cli/)。源文件在 [`docs/`](./docs/)。
+
 ## 许可证
 
 [MIT][license-href] License © 2025 [weme-ui][github-href]

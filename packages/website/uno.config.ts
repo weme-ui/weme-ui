@@ -3,11 +3,12 @@ import { fileURLToPath } from 'node:url'
 import { defineConfig } from 'unocss'
 import { presetWemeUI } from '../unocss-preset/src'
 
-const docsRoot = fileURLToPath(new URL('../unocss-preset/docs', import.meta.url))
+const presetDocsRoot = fileURLToPath(new URL('../unocss-preset/docs', import.meta.url))
+const cliDocsRoot = fileURLToPath(new URL('../cli/docs', import.meta.url))
 
 export default defineConfig<Theme>({
   content: {
-    filesystem: [`${docsRoot}/**/*.md`],
+    filesystem: [`${presetDocsRoot}/**/*.md`, `${cliDocsRoot}/**/*.md`],
   },
   presets: [presetWemeUI()],
 })

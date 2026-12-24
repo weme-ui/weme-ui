@@ -2,6 +2,18 @@
 
 6.0.0 之前的变更仍写在各包的 CHANGELOG.md。
 
+## v6.3.5
+
+[compare changes](https://github.com/weme-ui/weme-ui/compare/v6.3.4...v6.3.5)
+
+### 🚀 Enhancements
+
+- **unocss-preset:** Add timeline support rule to theme ([c8a4a908](https://github.com/weme-ui/weme-ui/commit/c8a4a908))
+
+### ❤️ Contributors
+
+- Yubai ([@xiaoshop](https://github.com/xiaoshop))
+
 ## v6.3.4
 
 [compare changes](https://github.com/weme-ui/weme-ui/compare/v6.3.3...v6.3.4)

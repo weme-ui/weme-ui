@@ -1,6 +1,6 @@
 {
   "name": "@weme-ui/weme-ui",
-  "version": "6.3.4",
+  "version": "6.3.5",
   "description": "A CLI to manage Weme UI projects.",
   "keywords": [
     "component",

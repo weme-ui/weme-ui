@@ -1,7 +1,7 @@
 import type { Plugin } from 'vite'
 import type { Options } from './types'
 import { exactRegex } from '@rolldown/pluginutils'
-import { loadConfig } from './loader'
+import { loadConfig, loadThemes } from './loader'
 
 const VIRTUAL_ID = 'virtual:weme-ui-config'
 const RESOLVED_ID = `\0${VIRTUAL_ID}`
@@ -31,11 +31,17 @@ export default function VitePlugin(options?: Options): Plugin {
       filter: { id: exactRegex(RESOLVED_ID) },
       handler() {
         const config = loadConfig(configFile)
+        const themes = loadThemes()
+
         if (!config || !config.theme) {
-          return `export const accentColors = [];\nexport const neutralColors = [];`
+          return `export const themes = [];\nexport const accentColors = [];\nexport const neutralColors = [];`
         }
 
         const codes: string[] = [
+          emitCode(
+            'themes',
+            themes.map((theme) => theme.name),
+          ),
           emitCode('accentColors', config.theme.accentColors),
           emitCode('neutralColors', config.theme.neutralColors),
         ]

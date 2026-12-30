@@ -50,6 +50,9 @@
   },
   "dependencies": {
     "@weme-ui/schema": "workspace:*",
+    "@weme-ui/utilities": "workspace:*",
+    "jiti": "catalog:utils",
+    "tinyglobby": "catalog:utils",
     "valibot": "catalog:utils",
     "vite": "catalog:dev"
   },

@@ -33,7 +33,7 @@ export default function VitePlugin(options?: Options): Plugin {
         const config = loadConfig(configFile)
         const themes = loadThemes()
 
-        if (!config || !config.theme) {
+        if ((!config || !config.theme) && themes.length === 0) {
           return `export const themes = [];\nexport const accentColors = [];\nexport const neutralColors = [];`
         }
 
@@ -42,8 +42,8 @@ export default function VitePlugin(options?: Options): Plugin {
             'themes',
             themes.map((theme) => theme.name),
           ),
-          emitCode('accentColors', config.theme.accentColors),
-          emitCode('neutralColors', config.theme.neutralColors),
+          emitCode('accentColors', config?.theme?.accentColors ?? []),
+          emitCode('neutralColors', config?.theme?.neutralColors ?? []),
         ]
 
         return codes.join('\n')

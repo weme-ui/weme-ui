@@ -1,6 +1,6 @@
 {
   "name": "@weme-ui/config",
-  "version": "6.3.7",
+  "version": "6.3.8",
   "description": "Config loader for Weme UI.",
   "keywords": [
     "weme-ui"

@@ -38,6 +38,7 @@ export function isRawColor(color: string): boolean {
     'oklch(',
     'color(',
     'var(',
+    'color-mix(',
   ]
   return prefixes.some((prefix) => color.startsWith(prefix))
 }
